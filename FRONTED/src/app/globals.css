@@ -5,6 +5,9 @@
   --font-display: var(--font-display-serif), Georgia, Cambria, "Times New Roman", serif;
   --font-logo: var(--font-logo-jakarta), ui-sans-serif, system-ui, sans-serif;
 
+  /* Desktop Main Container Width (widened from default 80rem/1280px to 90rem/1440px) */
+  --container-7xl: 90rem;
+
   /* NovaPet Nutra Warm Amber Gold & Natural Cream Palette */
   --color-brand-gold: #F5C443;
   --color-brand-goldHover: #EAB32A;

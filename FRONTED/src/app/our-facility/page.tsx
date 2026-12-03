@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { getCompanyDocuments, getDosageForms, getGalleryItems } from '@/lib/data'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
@@ -43,6 +44,32 @@ export default async function OurFacilityPage() {
       </section>
 
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="soft-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 bg-white">
+          <div className="lg:col-span-7 relative aspect-video lg:aspect-auto lg:min-h-[320px]">
+            <Image
+              src="/images/facility/ginkvora-cgmp-factory.webp"
+              alt="Shaanxi Ginkvora Biotechnology Co., Ltd. manufacturing facility exterior"
+              width={1400}
+              height={788}
+              unoptimized
+              className="w-full h-full object-cover object-center"
+            />
+          </div>
+          <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-center space-y-3">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">
+              A GINKVORA SUB-BRAND · XI&apos;AN, CHINA
+            </span>
+            <h2 className="text-2xl font-extrabold text-brand-ink leading-tight">
+              Shaanxi Ginkvora Biotechnology Co., Ltd.
+            </h2>
+            <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
+              NovaPet Nutra operates as Ginkvora&apos;s dedicated pet supplement contract manufacturing division,
+              combining cGMP-compliant and FSSC 22000-certified production lines with ISO 9001 quality management
+              and D-U-N-S® verified trade transparency (975262249).
+            </p>
+          </div>
+        </div>
+
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
           {[
             { metric: '500 Units', label: 'Private Label Pilot MOQ' },

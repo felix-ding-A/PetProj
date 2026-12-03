@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Mail, MessageCircle, MapPin, ShieldCheck } from 'lucide-react'
+import { Mail, MapPin, ShieldCheck } from 'lucide-react'
 import { NovaPetNutraLogo } from '@/components/illustrations/Mascots'
 import { CookieSettingsTrigger } from '@/components/analytics/CookieConsentAndAnalytics'
 import { COMPANY } from '@/lib/company'
@@ -15,12 +15,13 @@ export function Footer() {
               <NovaPetNutraLogo light={true} />
             </Link>
             <p className="text-xs text-white/70 leading-relaxed max-w-sm">
-              Dedicated B2B pet supplement manufacturer for private label, white label, and custom OEM/ODM
-              brands. We formulate, test, and scale chewable tablets, capsules, powders, liquid drops, and
-              nutritional pastes in our FDA-registered, cGMP-certified facility.
+              <strong>NovaPet Nutra</strong> is the dedicated pet supplement contract manufacturing sub-brand of{' '}
+              <strong>Ginkvora</strong> ({COMPANY.legalName}). We formulate, test, and scale chewable tablets,
+              capsules, powders, liquid drops, and nutritional pastes supplied from FDA-registered, cGMP-compliant
+              and FSSC 22000-certified manufacturing facilities.
             </p>
             <div className="text-[11px] font-semibold text-brand-goldText">
-              FDA-Registered Facility · cGMP · ISO 22000 · HACCP · ISO-17025 Lot COAs
+              FDA-Registered · cGMP-Compliant · FSSC 22000 · ISO 9001 · Lot COAs
             </div>
             <div className="space-y-1.5 pt-1 text-[11px] text-white/75">
               <div className="font-bold text-white">{COMPANY.legalName}</div>
@@ -40,15 +41,6 @@ export function Footer() {
               >
                 <Mail className="w-3.5 h-3.5 text-brand-goldText" />
                 <span>{COMPANY.email}</span>
-              </a>
-              <a
-                href={`https://wa.me/${COMPANY.whatsappDigits}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-brand-goldText transition-colors"
-              >
-                <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
-                <span>WhatsApp: {COMPANY.whatsappDisplay}</span>
               </a>
             </div>
           </div>

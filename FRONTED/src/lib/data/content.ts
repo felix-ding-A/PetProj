@@ -54,7 +54,8 @@ export const GLOBAL_FAQS_SEED: FAQItem[] = [
   },
   {
     question: 'What quality certifications and lab testing do you provide?',
-    answer: 'Our manufacturing facility is FDA-registered and operates under strict cGMP, ISO 22000, and HACCP quality management systems. Every production batch is released with a third-party ISO-17025 Certificate of Analysis (COA) covering potency, heavy metals, and microbiology.',
+    answer:
+      'Products are supplied from FDA-registered, cGMP-compliant and FSSC 22000-certified manufacturing facilities operating under ISO 9001 quality management systems. Every production batch is released with a full lot Certificate of Analysis (COA) covering active specifications, heavy metals, and microbiology, with independent ISO/IEC 17025 third-party lab testing available upon request.',
   },
   {
     question: 'Can you ship directly to Amazon FBA or 3PL fulfillment centers in the US, EU, and UK?',

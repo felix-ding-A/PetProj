@@ -1,29 +1,29 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react'
+import { ArrowRight, Check, CheckCircle2, MapPin } from 'lucide-react'
 import {
   getActiveProducts,
-  getCompanyDocuments,
   getDosageForms,
+  getGalleryItems,
   getGlobalFaqs,
   getInsights,
   getPets,
 } from '@/lib/data'
 import {
-  BiscuitMascotSvg,
   BoneAccentSvg,
   DosageCartoonSvg,
-  SpeciesCartoonSvg,
 } from '@/components/illustrations/Mascots'
 import {
   AddToQuoteButton,
   CTABanner,
   FAQAccordion,
-  PdfDownloads,
   QualityTrio,
   TrustStrip,
 } from '@/components/sections/CommonSections'
 import { JsonLd, buildFaqJsonLd } from '@/components/seo/JsonLd'
+import { HeroBackgroundVideo } from '@/components/sections/HeroBackgroundVideo'
+import { CertificationsShowcase } from '@/components/sections/CertificationsShowcase'
 
 export const revalidate = 60
 
@@ -35,13 +35,13 @@ export const metadata: Metadata = {
 }
 
 export default async function HomePage() {
-  const [dosageForms, activeProducts, pets, documents, faqs, insights] = await Promise.all([
+  const [dosageForms, activeProducts, pets, faqs, insights, certItems] = await Promise.all([
     getDosageForms(),
     getActiveProducts(),
     getPets(),
-    getCompanyDocuments(),
     getGlobalFaqs(),
     getInsights(),
+    getGalleryItems({ categories: ['certification'] }),
   ])
 
   const featuredPrimary = activeProducts.find((p) => p.slug === 'joint-support') ?? activeProducts[0]
@@ -51,15 +51,23 @@ export default async function HomePage() {
     activeProducts.find((p) => p.slug === 'pet-digestive-paste') ?? activeProducts[3],
   ].filter(Boolean)
 
+  const turnkeyShowcaseImages: Record<string, string> = {
+    'joint-support': '/images/private-label/hip-joint-support-chews.webp',
+    probiotic: '/images/private-label/probiotic-digestive-chews.webp',
+    'collagen-drops': '/images/private-label/liquid-collagen-drops.webp',
+    'pet-digestive-paste': '/images/private-label/pet-digestive-hairball-paste.webp',
+  }
+
   return (
     <>
       <JsonLd data={buildFaqJsonLd(faqs)} />
 
-      {/* 1. Hero Section */}
+      {/* 1. Hero Section with Protected Compressed Muted Background Video */}
       <section className="hero-studio-bg relative text-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-14 lg:pb-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 space-y-6 z-10">
+        <HeroBackgroundVideo />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
+          <div className="max-w-2xl space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/25 border border-white/15 text-[11px] font-bold tracking-wider uppercase text-white/95">
                 <span className="text-brand-goldText">▸</span> FDA-REGISTERED FACILITY · cGMP · 21-DAY TURNKEY
               </div>
@@ -120,30 +128,6 @@ export default async function HomePage() {
                 </span>
                 <span>Palatability-tested across canine and feline panels prior to bulk scale-up.</span>
               </div>
-            </div>
-
-            <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[430px]">
-                <BiscuitMascotSvg />
-                <div className="hidden sm:flex items-center gap-3 bg-white/95 backdrop-blur-md text-brand-ink px-4 py-3 rounded-2xl shadow-xl border border-brand-border absolute bottom-6 -left-6">
-                  <div className="w-10 h-10 rounded-xl bg-brand-creamDeep flex items-center justify-center text-amber-800">
-                    <Sparkles className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">
-                      R&amp;D Bench Samples
-                    </div>
-                    <div className="text-xs font-extrabold">Ships worldwide in 7–10 days</div>
-                  </div>
-                  <Link
-                    href="/contact-us"
-                    className="ml-1 px-3 py-1.5 rounded-full bg-brand-gold hover:bg-brand-goldHover font-extrabold text-[11px]"
-                  >
-                    Request
-                  </Link>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -174,7 +158,7 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
           {dosageForms.map((df) => (
             <Link
               key={df.slug}
@@ -185,9 +169,13 @@ export default async function HomePage() {
                 className="h-32 rounded-xl relative overflow-hidden flex items-center justify-center p-2"
                 style={{ backgroundColor: df.pastelBg }}
               >
-                <DosageCartoonSvg
-                  form={df.shortSlug}
-                  className="w-24 h-24 group-hover:scale-105 transition-transform"
+                <Image
+                  src={`/images/dosage-forms/${df.shortSlug}.webp`}
+                  alt={df.name}
+                  width={120}
+                  height={120}
+                  unoptimized
+                  className="w-28 h-28 object-contain drop-shadow-sm group-hover:scale-105 transition-transform"
                 />
               </div>
               <div className="pt-3 px-1">
@@ -196,22 +184,6 @@ export default async function HomePage() {
               </div>
             </Link>
           ))}
-
-          <Link
-            href="/custom-formulation"
-            className="soft-card rounded-2xl p-3 text-left flex flex-col justify-between group"
-          >
-            <div className="h-32 rounded-xl bg-pastel-sage relative overflow-hidden flex items-center justify-center p-2">
-              <DosageCartoonSvg
-                form="custom"
-                className="w-24 h-24 group-hover:scale-105 transition-transform"
-              />
-            </div>
-            <div className="pt-3 px-1">
-              <div className="font-extrabold text-sm text-brand-ink leading-snug">Custom OEM/ODM</div>
-              <div className="text-[11px] text-brand-muted mt-0.5">240 species × effect specs</div>
-            </div>
-          </Link>
         </div>
 
         {/* Target Species Cartoon Strip */}
@@ -223,12 +195,16 @@ export default async function HomePage() {
               className="soft-card rounded-2xl p-4 flex items-center gap-4 group"
             >
               <div
-                className="w-20 h-20 rounded-xl flex items-end justify-center overflow-hidden shrink-0"
+                className="w-20 h-20 rounded-xl flex items-center justify-center p-1 overflow-hidden shrink-0"
                 style={{ backgroundColor: pet.pastelBg }}
               >
-                <SpeciesCartoonSvg
-                  species={pet.slug}
-                  className="w-16 h-16 group-hover:scale-105 transition-transform"
+                <Image
+                  src={`/images/species/${pet.slug}.webp`}
+                  alt={`${pet.name} Formulas`}
+                  width={80}
+                  height={80}
+                  unoptimized
+                  className="w-[72px] h-[72px] object-contain drop-shadow-sm group-hover:scale-105 transition-transform"
                 />
               </div>
               <div>
@@ -274,8 +250,19 @@ export default async function HomePage() {
                   {featuredPrimary.skuCount}+ BASE FORMULAS
                 </span>
 
-                <div className="w-full sm:w-5/12 aspect-square rounded-2xl bg-brand-cream border border-brand-border flex items-center justify-center p-5">
-                  <DosageCartoonSvg form={featuredPrimary.form} className="w-36 h-36" />
+                <div className="w-full sm:w-5/12 aspect-square rounded-2xl bg-brand-cream border border-brand-border flex items-center justify-center p-4">
+                  {turnkeyShowcaseImages[featuredPrimary.slug] ? (
+                    <Image
+                      src={turnkeyShowcaseImages[featuredPrimary.slug]}
+                      alt={featuredPrimary.name}
+                      width={280}
+                      height={280}
+                      unoptimized
+                      className="w-full h-full object-contain drop-shadow-md"
+                    />
+                  ) : (
+                    <DosageCartoonSvg form={featuredPrimary.form} className="w-36 h-36" />
+                  )}
                 </div>
 
                 <div className="w-full sm:w-7/12 space-y-3.5">
@@ -333,8 +320,19 @@ export default async function HomePage() {
                   className="soft-card rounded-2xl p-4 flex items-center justify-between gap-4"
                 >
                   <div className="flex items-center gap-4 min-w-0">
-                    <div className="w-16 h-16 rounded-xl bg-brand-cream border border-brand-border flex items-center justify-center shrink-0">
-                      <DosageCartoonSvg form={prod.form} className="w-12 h-12" />
+                    <div className="w-20 h-20 rounded-xl bg-brand-cream border border-brand-border flex items-center justify-center p-1.5 shrink-0">
+                      {turnkeyShowcaseImages[prod.slug] ? (
+                        <Image
+                          src={turnkeyShowcaseImages[prod.slug]}
+                          alt={prod.name}
+                          width={80}
+                          height={80}
+                          unoptimized
+                          className="w-full h-full object-contain drop-shadow-sm"
+                        />
+                      ) : (
+                        <DosageCartoonSvg form={prod.form} className="w-12 h-12" />
+                      )}
                     </div>
                     <div className="min-w-0">
                       <Link
@@ -404,10 +402,92 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* 5.5 Direct cGMP Factory Showcase (Real Facility Proof) */}
+      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="soft-card rounded-3xl p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-7 relative rounded-2xl overflow-hidden aspect-video bg-brand-cream border border-brand-border shadow-sm">
+            <Image
+              src="/images/facility/ginkvora-cgmp-factory.webp"
+              alt="Shaanxi Ginkvora Biotechnology Co., Ltd. direct cGMP pet supplement manufacturing facility"
+              width={1400}
+              height={788}
+              unoptimized
+              className="w-full h-full object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1E1B16]/75 via-[#1E1B16]/25 to-transparent pointer-events-none"
+            />
+            <div className="absolute bottom-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2 text-white">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[11px] font-bold">
+                <span className="w-2 h-2 rounded-full bg-brand-gold" />
+                Shaanxi Ginkvora Biotechnology Co., Ltd. · D-U-N-S® 975262249
+              </span>
+              <span className="hidden sm:inline-flex px-2.5 py-1 rounded-full bg-brand-gold text-brand-ink text-[10px] font-extrabold uppercase tracking-wider">
+                Direct Factory
+              </span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 space-y-5">
+            <div>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-amber-800">
+                A GINKVORA SUB-BRAND · DEDICATED TO PET NUTRITION
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-ink tracking-tight mt-1.5 leading-tight">
+                Direct cGMP-Compliant Pet Supplement Factory
+              </h2>
+              <p className="text-xs sm:text-sm text-brand-muted leading-relaxed mt-3">
+                <strong>NovaPet Nutra</strong> is the dedicated pet supplement contract manufacturing sub-brand of{' '}
+                <strong>Ginkvora</strong> (Shaanxi Ginkvora Biotechnology Co., Ltd.). Work directly with our
+                manufacturing operations in Xi&apos;an—from benchtop palatability R&amp;D and 500-unit pilot trials to
+                automated commercial bottling, full batch retention records, and export-ready COA documentation.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                { metric: '500+ Units', label: 'Private Label Pilot MOQ' },
+                { metric: '< 38°C', label: 'No-Heat Cold Extrusion' },
+                { metric: '< 35% RH', label: 'Dehumidified Powder Suites' },
+                { metric: 'ISO-17025', label: 'Third-Party Lot COAs' },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-xl bg-brand-cream border border-brand-border/80 px-3.5 py-3"
+                >
+                  <div className="text-base sm:text-lg font-extrabold text-brand-ink">{stat.metric}</div>
+                  <div className="text-[11px] text-brand-muted mt-0.5">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                href="/our-facility"
+                className="pill-gold-btn px-5 py-2.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5"
+              >
+                <span>Tour Our cGMP Facility</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/about-us/certifications"
+                className="px-4 py-2.5 rounded-full bg-brand-cream hover:bg-brand-creamDeep border border-brand-border text-xs font-extrabold text-brand-ink transition-colors"
+              >
+                Verify Certifications
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5.6 Official Certifications Showcase (Synced from Sanity CMS) */}
+      <CertificationsShowcase items={certItems} compact />
+
       {/* 6. Quality & Manufacturing Trio */}
       <QualityTrio />
 
-      {/* 6.5 B2B Partner Scenarios / Case Studies */}
+      {/* 6.5 B2B Partner Stories (NDA-Protected Editorial Cards) */}
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-10">
           <span className="text-xs font-extrabold uppercase tracking-wider text-amber-800">
@@ -421,45 +501,100 @@ export default async function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             {
-              tag: 'AMAZON FBA · CANINE BRAND',
-              title: '500-Jar Pilot to 18,000 Units/Month in 9 Months',
-              summary:
-                'Started with our stock grain-free Hip & Joint soft chew to validate repeat-order velocity, then transitioned to a custom duck-and-pumpkin OEM blend with private bone molds and direct FBA pallet prep.',
-              metrics: '21-day first launch · 96.4% palatability score',
+              code: 'US',
+              role: 'Canine Brand Founder',
+              org: 'AMAZON FBA MOBILITY LINE · NDA',
+              location: 'United States',
+              quoteHeadline: '“Scaled from 500 pilot jars without the headache.”',
+              story:
+                'Most factories ignore you unless you order 10,000 units upfront. NovaPet Nutra treated our 500-jar pilot run of Hip & Joint soft chews like a priority, then helped us transition to a custom duck-and-pumpkin blend with private bone molds and FBA-ready pallets—reaching 18,000 units/month in 9 months.',
+              highlights: ['500-Unit Pilot MOQ Support', 'Custom Molds & FBA Pallet Prep'],
             },
             {
-              tag: 'VETERINARY DTC · FELINE LINE',
-              title: 'Twist-Open L-Lysine & Probiotic Sprinkle Capsules',
-              summary:
-                'Solved cat refusal issues by formulating low-static, bonito-flavored Size #3 sprinkle capsules with acid-resistant HPMC shells and desiccant-protected amber bottles.',
-              metrics: '24-month CFU stability · Full ISO-17025 COA',
+              code: 'EU',
+              role: 'Veterinary DTC Product Lead',
+              org: 'FELINE WELLNESS LINE · NDA',
+              location: 'Germany / EU',
+              quoteHeadline: '“Solved cat refusal with sprinkle-on capsules.”',
+              story:
+                'Cats are notoriously picky, and our previous supplier struggled with clumping powder inside capsules. Their R&D team engineered low-static, bonito-flavored Size #3 twist-open HPMC capsules in desiccant-protected amber bottles—hitting 24-month CFU stability with full ISO/IEC 17025 lot COAs.',
+              highlights: ['Low-Static Sprinkle Capsules', 'ISO/IEC 17025 Lot COA & EU Specs'],
             },
             {
-              tag: 'MULTI-MARKET · EU & AUSTRALIA',
-              title: 'Nitrogen-Flushed Salmon Oil & Enzymatic Dental Paste',
-              summary:
-                'Engineered peroxide-tested wild Alaskan salmon oil pump bottles and xylitol-free enzymatic dental gels with market-specific Guaranteed Analysis and export documentation.',
-              metrics: '0% transit leakage · EU & AU feed-compliant',
+              code: 'AU',
+              role: 'Pet Nutrition Brand Director',
+              org: 'MULTI-MARKET EXPORT LINE · NDA',
+              location: 'Australia / APAC',
+              quoteHeadline: '“They handled the packaging QC; we focused on sales.”',
+              story:
+                'Shipping liquid salmon oil and dental gels across warm ocean routes used to mean leaky pumps and customs delays. Their nitrogen-flushed oil bottles, vacuum-sealed aluminum tubes, and market-ready export paperwork cut our transit leakage to zero across both EU and Australian deliveries.',
+              highlights: ['0% Transit Leakage Packaging', 'Multi-Market Export Compliance'],
             },
           ].map((cs) => (
-            <div key={cs.title} className="soft-card rounded-3xl p-7 flex flex-col justify-between gap-4">
-              <div className="space-y-3">
-                <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">
-                  {cs.tag}
+            <article
+              key={cs.code}
+              className="soft-card rounded-3xl overflow-hidden flex flex-col justify-between"
+            >
+              <div className="p-6 sm:p-7 space-y-5 flex-1">
+                {/* Identity Header (NDA Protected) */}
+                <div className="flex items-start gap-3.5">
+                  <div className="relative w-12 h-12 rounded-xl bg-brand-creamDeep border border-brand-border flex items-center justify-center shrink-0">
+                    <span className="font-display text-base font-extrabold text-brand-ink">
+                      {cs.code}
+                    </span>
+                    <span
+                      title="Verified NDA B2B Partner"
+                      className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center ring-2 ring-white"
+                    >
+                      <Check className="w-2.5 h-2.5 stroke-[3]" />
+                    </span>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-display text-base font-bold text-brand-ink leading-tight">
+                      {cs.role}
+                    </div>
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-brand-muted mt-1">
+                      {cs.org}
+                    </div>
+                    <div className="inline-flex items-center gap-1 text-[11px] text-brand-muted mt-1">
+                      <MapPin className="w-3 h-3 text-amber-800 shrink-0" />
+                      <span>{cs.location}</span>
+                    </div>
+                  </div>
                 </div>
-                <h3 className="text-lg font-extrabold text-brand-ink leading-snug">{cs.title}</h3>
-                <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">{cs.summary}</p>
+
+                {/* Editorial Serif Quote Headline */}
+                <h3 className="font-display text-lg sm:text-[19px] font-bold text-brand-ink leading-snug">
+                  {cs.quoteHeadline}
+                </h3>
+
+                {/* First-Person Story */}
+                <div className="relative pl-5">
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-3xl leading-none text-brand-border select-none absolute left-0 -top-1"
+                  >
+                    &ldquo;
+                  </span>
+                  <p className="text-xs sm:text-[13px] text-brand-muted leading-relaxed">
+                    {cs.story}
+                  </p>
+                </div>
               </div>
-              <div className="pt-3 border-t border-brand-border/70 text-xs font-extrabold text-brand-ink">
-                {cs.metrics}
+
+              {/* Bottom Dark Ink Key Takeaways Bar */}
+              <div className="bg-brand-ink text-white px-6 py-4 space-y-2 border-t border-white/10">
+                {cs.highlights.map((item) => (
+                  <div key={item} className="flex items-center gap-2 text-xs font-semibold text-white/90">
+                    <Check className="w-3.5 h-3.5 text-brand-goldText shrink-0 stroke-[2.75]" />
+                    <span>{item}</span>
+                  </div>
+                ))}
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </section>
-
-      {/* 7. Downloadable Company PDFs (Sanity CMS Managed) */}
-      <PdfDownloads documents={documents} />
 
       {/* 8. Latest Insights (SEO Content Hub) */}
       <section className="py-16 bg-brand-creamDeep border-y border-brand-border">
@@ -517,8 +652,8 @@ export default async function HomePage() {
         <div className="rounded-2xl bg-white border border-brand-border p-4 flex items-center gap-3 text-xs text-brand-muted">
           <CheckCircle2 className="w-4 h-4 text-amber-800 shrink-0" />
           <span>
-            <strong>Regulatory Note:</strong> Manufactured in our FDA-registered, cGMP, ISO 22000 &amp; HACCP
-            facility. Formulas can be designed to AAFCO nutrient profiles or EU feed-material guidelines where
+            <strong>Regulatory Note:</strong> Supplied from FDA-registered, cGMP-compliant and FSSC 22000-certified
+            manufacturing facilities under ISO 9001 systems. Formulas can be designed to AAFCO nutrient profiles or EU feed-material guidelines where
             substantiated.
           </span>
         </div>

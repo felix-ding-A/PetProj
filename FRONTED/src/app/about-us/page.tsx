@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
-import { BiscuitMascotSvg } from '@/components/illustrations/Mascots'
 import { CTABanner, QualityTrio } from '@/components/sections/CommonSections'
 import { COMPANY } from '@/lib/company'
 
@@ -25,18 +25,31 @@ export default function AboutUsPage() {
             ]}
           />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-4">
+            <div className="lg:col-span-7 space-y-4">
               <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
                 Dedicated exclusively to <span className="text-brand-goldText">pet nutrition brands</span>
               </h1>
               <p className="text-sm sm:text-base text-white/85 max-w-2xl leading-relaxed">
-                Unlike human-supplement factories that treat pet lines as an afterthought, NovaPet Nutra builds
-                every extrusion die, palatability system, and safety audit specifically for dogs, cats, and small
-                companion animals.
+                <strong>NovaPet Nutra</strong> is the dedicated pet supplement contract manufacturing sub-brand of{' '}
+                <strong>Ginkvora</strong> ({COMPANY.legalName}). Unlike human-supplement suppliers that treat pet
+                lines as an afterthought, we build every palatability system, dosage format, and quality audit
+                specifically for dogs, cats, and companion animals.
               </p>
             </div>
-            <div className="lg:col-span-4 flex justify-center">
-              <BiscuitMascotSvg className="w-52 h-auto" />
+            <div className="lg:col-span-5">
+              <div className="relative rounded-2xl overflow-hidden aspect-video border-2 border-white/20 shadow-2xl">
+                <Image
+                  src="/images/facility/ginkvora-cgmp-factory.webp"
+                  alt="Shaanxi Ginkvora Biotechnology Co., Ltd. manufacturing facility"
+                  width={1400}
+                  height={788}
+                  unoptimized
+                  className="w-full h-full object-cover object-center"
+                />
+                <div className="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-bold text-white border border-white/15">
+                  Ginkvora Campus · Xi&apos;an, China
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -58,8 +71,12 @@ export default function AboutUsPage() {
           <h3 className="text-base font-extrabold text-brand-ink">Corporate &amp; Trade Verification</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
-              <span className="text-brand-muted block">Legal Entity</span>
-              <strong className="text-brand-ink">{COMPANY.legalName}</strong>
+              <span className="text-brand-muted block">Parent Company / Legal Entity</span>
+              <strong className="text-brand-ink">Ginkvora · {COMPANY.legalName}</strong>
+            </div>
+            <div>
+              <span className="text-brand-muted block">Pet Supplement Sub-Brand</span>
+              <strong className="text-brand-ink">{COMPANY.brandName} (Dedicated Pet OEM/ODM)</strong>
             </div>
             <div>
               <span className="text-brand-muted block">D-U-N-S® Number</span>

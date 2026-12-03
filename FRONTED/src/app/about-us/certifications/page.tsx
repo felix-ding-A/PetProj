@@ -4,13 +4,14 @@ import { getGalleryItems } from '@/lib/data'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { CTABanner } from '@/components/sections/CommonSections'
 import { FacilityGallery } from '@/components/sections/FacilityGallery'
+import { CertificationsShowcase } from '@/components/sections/CertificationsShowcase'
 
 export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'Manufacturing Certifications & Lab Testing | NovaPet Nutra',
   description:
-    'FDA-registered facility, cGMP, ISO 22000, HACCP food-safety management, and ISO-17025 third-party Certificate of Analysis (COA) on every batch.',
+    'FDA-registered, cGMP-compliant and FSSC 22000-certified pet supplement manufacturing under ISO 9001 quality management, with lot COAs and optional ISO/IEC 17025 third-party testing.',
   alternates: { canonical: '/about-us/certifications' },
 }
 
@@ -20,21 +21,24 @@ const CERTS = [
     detail: 'Registered animal feed & nutraceutical manufacturing facility maintaining current facility registration and inspection readiness. (Note: Dietary supplements are not "FDA approved".)',
   },
   {
-    name: 'cGMP (Current Good Manufacturing Practice)',
-    detail: 'End-to-end SOP governance for raw material quarantine, batch records, allergen sanitation, calibration, and finished-goods retention samples.',
+    name: 'cGMP-Compliant Operations (Current Good Manufacturing Practice)',
+    detail: 'End-to-end cGMP-compliant SOP governance for raw material quarantine, batch records, allergen sanitation, calibration, and finished-goods retention samples.',
   },
   {
-    name: 'ISO 22000 & HACCP',
-    detail: 'Internationally recognized food & feed safety management system identifying and controlling biological, chemical, and physical critical control points.',
+    name: 'ISO 9001 & FSSC 22000 Food Safety Systems',
+    detail: 'Internationally recognized quality management (ISO 9001:2015) and FSSC 22000 food-safety management across partner manufacturing lines covering biological, chemical, and physical critical control points.',
   },
   {
-    name: 'ISO/IEC 17025 Third-Party Lab COAs',
-    detail: 'Independent accredited lab release testing for active potency, heavy metals (Pb, As, Cd, Hg), Salmonella, E. coli, yeast, and mold on every lot.',
+    name: 'Lot COAs & Optional ISO/IEC 17025 Third-Party Lab Testing',
+    detail: 'Every finished batch is released with a full lot Certificate of Analysis (COA) covering active specifications, heavy metals (Pb, As, Cd, Hg), Salmonella, E. coli, yeast, and mold—with independent ISO/IEC 17025 third-party lab verification available upon request.',
   },
 ]
 
 export default async function CertificationsPage() {
-  const certPhotos = await getGalleryItems({ categories: ['certification', 'lab'] })
+  const [certDocs, labPhotos] = await Promise.all([
+    getGalleryItems({ categories: ['certification'] }),
+    getGalleryItems({ categories: ['lab'] }),
+  ])
 
   return (
     <>
@@ -64,10 +68,12 @@ export default async function CertificationsPage() {
         ))}
       </section>
 
+      <CertificationsShowcase items={certDocs} />
+
       <FacilityGallery
-        items={certPhotos}
-        title="Certifications, Audits & QC Laboratory Gallery"
-        subtitle="Audit documentation, cleanroom compliance checkpoints, and ISO/IEC 17025 lab release workflows."
+        items={labPhotos}
+        title="QC Laboratory & Audit Checkpoints"
+        subtitle="In-house cleanroom compliance checkpoints and ISO/IEC 17025 lab release workflows."
       />
 
       <CTABanner />

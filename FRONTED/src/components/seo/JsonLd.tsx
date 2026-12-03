@@ -48,7 +48,13 @@ export function buildOrganizationJsonLd() {
       addressCountry: COMPANY.address.country,
     },
     description:
-      'FDA-registered, cGMP-certified B2B contract manufacturer of private label and custom OEM/ODM pet supplements across chewable tablets, capsules, powders, drops, and pastes.',
+      'NovaPet Nutra is the dedicated pet supplement contract manufacturing sub-brand of Ginkvora (Shaanxi Ginkvora Biotechnology Co., Ltd.), supplying private label and custom OEM/ODM pet supplements from FDA-registered, cGMP-compliant and FSSC 22000-certified facilities.',
+    parentOrganization: {
+      '@type': 'Organization',
+      name: 'Ginkvora',
+      legalName: COMPANY.legalName,
+      duns: COMPANY.duns,
+    },
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'B2B Sales & Custom Formulation',

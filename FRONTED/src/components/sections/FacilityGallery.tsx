@@ -32,7 +32,7 @@ const DEFAULT_HIGHLIGHTS = [
   {
     icon: ShieldCheck,
     tag: 'AUDIT READINESS',
-    title: 'FDA-Registered cGMP, ISO 22000 & HACCP',
+    title: 'FDA-Registered, cGMP-Compliant, ISO 9001 & FSSC 22000',
     desc: 'Full batch genealogy, allergen line-clearance SOPs, and retention samples stored for full shelf-life traceability.',
   },
 ]

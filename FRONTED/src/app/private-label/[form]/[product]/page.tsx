@@ -111,10 +111,30 @@ export default async function ProductLandingPage({
             </div>
             <div className="lg:col-span-4 flex justify-center">
               <div
-                className="w-52 h-52 rounded-3xl border-4 border-white/25 flex items-center justify-center"
+                className="w-56 h-56 rounded-3xl border-4 border-white/25 flex items-center justify-center p-4"
                 style={{ backgroundColor: df?.pastelBg || '#F5ECD5' }}
               >
-                <DosageCartoonSvg form={prod.form} className="w-36 h-36" />
+                {({
+                  'joint-support': '/images/private-label/hip-joint-support-chews.webp',
+                  probiotic: '/images/private-label/probiotic-digestive-chews.webp',
+                  'collagen-drops': '/images/private-label/liquid-collagen-drops.webp',
+                  'pet-digestive-paste': '/images/private-label/pet-digestive-hairball-paste.webp',
+                } as Record<string, string>)[prod.slug] ? (
+                  <img
+                    src={
+                      ({
+                        'joint-support': '/images/private-label/hip-joint-support-chews.webp',
+                        probiotic: '/images/private-label/probiotic-digestive-chews.webp',
+                        'collagen-drops': '/images/private-label/liquid-collagen-drops.webp',
+                        'pet-digestive-paste': '/images/private-label/pet-digestive-hairball-paste.webp',
+                      } as Record<string, string>)[prod.slug]
+                    }
+                    alt={prod.name}
+                    className="w-full h-full object-contain drop-shadow-md"
+                  />
+                ) : (
+                  <DosageCartoonSvg form={prod.form} className="w-36 h-36" />
+                )}
               </div>
             </div>
           </div>

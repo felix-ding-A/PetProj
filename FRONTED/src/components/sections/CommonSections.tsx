@@ -73,13 +73,13 @@ export function QualityTrio() {
     },
     {
       badge: '02 · PHARMA-GRADE PRODUCTION',
-      title: 'FDA-Registered cGMP & ISO 22000 Facility',
+      title: 'FDA-Registered, cGMP-Compliant & FSSC 22000',
       body: 'Climate-controlled blending, below-38°C cold extrusion, inline metal detection, and vacuum emulsification maintain strict batch consistency.',
     },
     {
       badge: '03 · GLOBAL TRACEABILITY',
-      title: 'Full Lot Genealogy & ISO-17025 COAs',
-      body: 'Every raw ingredient is quarantined and verified prior to release. Finished lots ship with complete potency, heavy-metal, and microbiology COAs.',
+      title: 'Full Lot Genealogy & COA Verification',
+      body: 'Every raw ingredient is quarantined and verified prior to release. Finished lots ship with complete lot COAs, with independent ISO/IEC 17025 lab testing available upon request.',
     },
   ]
 
@@ -121,6 +121,9 @@ export function QualityTrio() {
 }
 
 export function PdfDownloads({ documents }: { documents: CompanyDocumentData[] }) {
+  const downloadableDocs = documents.filter((doc) => Boolean(doc.pdfUrl))
+  if (downloadableDocs.length === 0) return null
+
   return (
     <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
@@ -138,7 +141,7 @@ export function PdfDownloads({ documents }: { documents: CompanyDocumentData[] }
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {documents.map((doc) => (
+        {downloadableDocs.map((doc) => (
           <div
             key={doc.id}
             className="soft-card rounded-2xl p-5 flex items-start justify-between gap-4"

@@ -1,21 +1,25 @@
-﻿import type { Metadata } from 'next'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ShieldCheck, FlaskConical, FileCheck2, Globe } from 'lucide-react'
-import { getCompanyDocuments } from '@/lib/data'
+import { getCompanyDocuments, getGalleryItems } from '@/lib/data'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { CTABanner, PdfDownloads, QualityTrio } from '@/components/sections/CommonSections'
+import { CertificationsShowcase } from '@/components/sections/CertificationsShowcase'
 
 export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'Pet Supplement Quality & Regulatory Compliance | NovaPet Nutra',
   description:
-    'FDA-registered cGMP, ISO 22000 & HACCP pet supplement manufacturing. ISO-17025 COA lab testing, AAFCO nutrient profile alignment, and EU feed guidance.',
+    'Pet supplements supplied from FDA-registered, cGMP-compliant and FSSC 22000-certified facilities under ISO 9001 systems. Lot COAs, optional ISO/IEC 17025 testing, AAFCO & EU guidance.',
   alternates: { canonical: '/quality-compliance' },
 }
 
 export default async function QualityCompliancePage() {
-  const documents = await getCompanyDocuments()
+  const [documents, certDocs] = await Promise.all([
+    getCompanyDocuments(),
+    getGalleryItems({ categories: ['certification'] }),
+  ])
 
   return (
     <>
@@ -32,8 +36,8 @@ export default async function QualityCompliancePage() {
             Quality Assurance &amp; <span className="text-brand-goldText">Global Compliance</span>
           </h1>
           <p className="text-sm sm:text-base text-white/85 mt-3 max-w-2xl leading-relaxed">
-            Every lot is manufactured in our FDA-registered, cGMP, ISO 22000 &amp; HACCP facility and released
-            only after independent ISO-17025 laboratory verification.
+            Products are supplied from FDA-registered, cGMP-compliant and FSSC 22000-certified manufacturing
+            facilities under ISO 9001 systems, with full lot COAs and optional ISO/IEC 17025 third-party lab testing.
           </p>
         </div>
       </section>
@@ -43,13 +47,13 @@ export default async function QualityCompliancePage() {
           {[
             {
               icon: ShieldCheck,
-              title: 'cGMP, ISO 22000 & HACCP Controls',
+              title: 'cGMP-Compliant, ISO 9001 & FSSC 22000 Controls',
               body: 'Strict raw-material quarantine, supplier COA verification, allergen line-clearance SOPs, and batch record traceability from incoming drum to finished carton.',
             },
             {
               icon: FlaskConical,
-              title: 'ISO-17025 Third-Party Lot COAs',
-              body: 'Each finished batch is verified for active potency, heavy metals (Lead, Arsenic, Cadmium, Mercury), pathogens (Salmonella, E. coli), yeast, mold, and water activity.',
+              title: 'Lot COAs & Optional ISO/IEC 17025 Third-Party Testing',
+              body: 'Each finished batch ships with a complete lot COA covering active specifications, heavy metals (Lead, Arsenic, Cadmium, Mercury), pathogens (Salmonella, E. coli), yeast, mold, and water activity—with independent ISO/IEC 17025 lab testing available upon request.',
             },
             {
               icon: FileCheck2,
@@ -86,6 +90,7 @@ export default async function QualityCompliancePage() {
         </div>
       </section>
 
+      <CertificationsShowcase items={certDocs} compact />
       <QualityTrio />
       <PdfDownloads documents={documents} />
       <CTABanner />

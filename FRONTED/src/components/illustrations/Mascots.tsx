@@ -265,6 +265,21 @@ export function BiscuitMascotSvg({ className = 'w-full h-auto' }: { className?: 
   )
 }
 
+const SPECIES_IMAGE_META: Record<'dogs' | 'cats' | 'small-pets', { src: string; alt: string }> = {
+  dogs: {
+    src: '/images/species/dogs.webp',
+    alt: 'Dog Supplement Formulas',
+  },
+  cats: {
+    src: '/images/species/cats.webp',
+    alt: 'Cat Supplement Formulas',
+  },
+  'small-pets': {
+    src: '/images/species/small-pets.webp',
+    alt: 'Small Pets & Equine Supplement Formulas',
+  },
+}
+
 export function SpeciesCartoonSvg({
   species,
   className = 'w-24 h-24',
@@ -272,46 +287,39 @@ export function SpeciesCartoonSvg({
   species: 'dogs' | 'cats' | 'small-pets'
   className?: string
 }) {
-  if (species === 'dogs') {
-    return (
-      <svg viewBox="0 0 120 120" className={className} fill="none" aria-hidden="true">
-        <circle cx="60" cy="68" r="38" fill="#1E293B" />
-        <path
-          d="M60 32C55 32 52 52 48 64C34 68 28 80 32 95C36 108 84 108 88 95C92 80 86 68 72 64C68 52 65 32 60 32Z"
-          fill="#FFFFFF"
-        />
-        <circle cx="45" cy="60" r="5" fill="#1E293B" />
-        <circle cx="75" cy="60" r="5" fill="#1E293B" />
-        <ellipse cx="60" cy="74" rx="7" ry="5" fill="#1E293B" />
-        <path d="M54 84C54 84 54 96 60 97C66 96 66 84 66 84Z" fill="#FB7185" />
-      </svg>
-    )
-  }
-  if (species === 'cats') {
-    return (
-      <svg viewBox="0 0 120 120" className={className} fill="none" aria-hidden="true">
-        <path d="M30 35L42 62L24 66Z" fill="#D97706" />
-        <path d="M90 35L78 62L96 66Z" fill="#D97706" />
-        <circle cx="60" cy="72" r="36" fill="#F59E0B" />
-        <circle cx="46" cy="66" r="5" fill="#1E1B16" />
-        <circle cx="74" cy="66" r="5" fill="#1E1B16" />
-        <polygon points="56,77 64,77 60,82" fill="#FDA4AF" />
-        <path d="M22 76H42M22 83H42M78 76H98M78 83H98" stroke="#FFFBEB" strokeWidth="2" strokeLinecap="round" />
-      </svg>
-    )
-  }
+  const img = SPECIES_IMAGE_META[species] ?? SPECIES_IMAGE_META['small-pets']
   return (
-    <svg viewBox="0 0 120 120" className={className} fill="none" aria-hidden="true">
-      <ellipse cx="46" cy="34" rx="9" ry="22" fill="#F5EFE6" stroke="#1E1B16" strokeWidth="2" />
-      <ellipse cx="74" cy="34" rx="9" ry="22" fill="#F5EFE6" stroke="#1E1B16" strokeWidth="2" />
-      <ellipse cx="46" cy="36" rx="4" ry="13" fill="#FDA4AF" />
-      <ellipse cx="74" cy="36" rx="4" ry="13" fill="#FDA4AF" />
-      <circle cx="60" cy="76" r="31" fill="#FFFFFF" stroke="#1E1B16" strokeWidth="2" />
-      <circle cx="49" cy="71" r="4.5" fill="#1E1B16" />
-      <circle cx="71" cy="71" r="4.5" fill="#1E1B16" />
-      <ellipse cx="60" cy="80" rx="4.5" ry="3" fill="#FB7185" />
-    </svg>
+    <img
+      src={img.src}
+      alt={img.alt}
+      loading="lazy"
+      decoding="async"
+      className={`object-contain drop-shadow-sm select-none ${className}`}
+    />
   )
+}
+
+const DOSAGE_IMAGE_META: Record<DosageShortSlug, { src: string; alt: string }> = {
+  'chewable-tablet': {
+    src: '/images/dosage-forms/chewable-tablet.webp',
+    alt: 'Chewable Tablets & Soft Chews',
+  },
+  capsule: {
+    src: '/images/dosage-forms/capsule.webp',
+    alt: 'Pet Capsules',
+  },
+  powder: {
+    src: '/images/dosage-forms/powder.webp',
+    alt: 'Meal Toppers & Powders',
+  },
+  drops: {
+    src: '/images/dosage-forms/drops.webp',
+    alt: 'Liquid Drops & Oils',
+  },
+  paste: {
+    src: '/images/dosage-forms/paste.webp',
+    alt: 'Nutritional Pastes & Gels',
+  },
 }
 
 export function DosageCartoonSvg({
@@ -321,64 +329,31 @@ export function DosageCartoonSvg({
   form: DosageShortSlug | 'custom'
   className?: string
 }) {
-  switch (form) {
-    case 'chewable-tablet':
-      return (
-        <svg viewBox="0 0 120 120" className={className} fill="none" aria-hidden="true">
-          <path d="M60 30C40 30 26 44 26 60C26 78 46 90 60 98C74 90 94 78 94 60C94 44 80 30 60 30Z" fill="#B45309" />
-          <path d="M60 35C43 35 31 47 31 60C31 75 48 86 60 93C72 86 89 75 89 60C89 47 77 35 60 35Z" fill="#D97706" />
-          <circle cx="48" cy="54" r="3" fill="#92400E" />
-          <circle cx="70" cy="62" r="3.5" fill="#92400E" />
-          <circle cx="56" cy="72" r="2.5" fill="#92400E" />
-        </svg>
-      )
-    case 'capsule':
-      return (
-        <svg viewBox="0 0 120 120" className={className} fill="none" aria-hidden="true">
-          <g transform="rotate(-35 60 60)">
-            <rect x="42" y="22" width="36" height="76" rx="18" fill="#FFFFFF" stroke="#1E1B16" strokeWidth="2.5" />
-            <path d="M42 60H78V80C78 89.9411 69.9411 98 60 98C50.0589 98 42 89.9411 42 80V60Z" fill="#F5C443" stroke="#1E1B16" strokeWidth="2.5" />
-            <path d="M51 34V50" stroke="#CBD5E1" strokeWidth="3.5" strokeLinecap="round" />
-          </g>
-        </svg>
-      )
-    case 'powder':
-      return (
-        <svg viewBox="0 0 120 120" className={className} fill="none" aria-hidden="true">
-          <rect x="34" y="34" width="52" height="64" rx="10" fill="#FFFFFF" stroke="#1E1B16" strokeWidth="2.5" />
-          <rect x="38" y="22" width="44" height="12" rx="4" fill="#F5C443" stroke="#1E1B16" strokeWidth="2.2" />
-          <rect x="36" y="52" width="48" height="28" fill="#FEF3C7" />
-          <text x="60" y="69" textAnchor="middle" fill="#1E1B16" fontWeight="800" fontSize="9.5">
-            POWDER
-          </text>
-        </svg>
-      )
-    case 'drops':
-      return (
-        <svg viewBox="0 0 120 120" className={className} fill="none" aria-hidden="true">
-          <path d="M60 22C60 22 35 54 35 73C35 87 46 98 60 98C74 98 85 87 85 73C85 54 60 22 60 22Z" fill="#F59E0B" stroke="#1E1B16" strokeWidth="2.2" />
-          <path d="M50 64C47 71 48 79 54 84" stroke="#FEF3C7" strokeWidth="3.5" strokeLinecap="round" />
-        </svg>
-      )
-    case 'paste':
-      return (
-        <svg viewBox="0 0 120 120" className={className} fill="none" aria-hidden="true">
-          <path d="M40 28H80L75 84H45L40 28Z" fill="#FFFFFF" stroke="#1E1B16" strokeWidth="2.5" strokeLinejoin="round" />
-          <rect x="46" y="84" width="28" height="12" rx="3" fill="#F5C443" stroke="#1E1B16" strokeWidth="2.2" />
-          <rect x="44" y="45" width="32" height="22" rx="4" fill="#FED7AA" />
-          <text x="60" y="59" textAnchor="middle" fill="#1E1B16" fontWeight="800" fontSize="8.5">
-            PASTE
-          </text>
-        </svg>
-      )
-    default:
-      return (
-        <svg viewBox="0 0 120 120" className={className} fill="none" aria-hidden="true">
-          <path d="M48 26H72M52 26V46L36 84C34 90 38 96 45 96H75C82 96 86 90 84 84L68 46V26" fill="#FFFFFF" stroke="#1E1B16" strokeWidth="2.5" strokeLinejoin="round" />
-          <path d="M41 72H79L83 84C84 88 81 92 76 92H44C39 92 36 88 37 84L41 72Z" fill="#F5C443" />
-          <circle cx="56" cy="81" r="2.5" fill="#FFFFFF" />
-          <circle cx="65" cy="78" r="2" fill="#FFFFFF" />
-        </svg>
-      )
+  if (form !== 'custom' && form in DOSAGE_IMAGE_META) {
+    const img = DOSAGE_IMAGE_META[form]
+    return (
+      <img
+        src={img.src}
+        alt={img.alt}
+        loading="lazy"
+        decoding="async"
+        className={`object-contain drop-shadow-sm select-none ${className}`}
+      />
+    )
   }
+
+  return (
+    <svg viewBox="0 0 120 120" className={className} fill="none" aria-hidden="true">
+      <path
+        d="M48 26H72M52 26V46L36 84C34 90 38 96 45 96H75C82 96 86 90 84 84L68 46V26"
+        fill="#FFFFFF"
+        stroke="#1E1B16"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
+      <path d="M41 72H79L83 84C84 88 81 92 76 92H44C39 92 36 88 37 84L41 72Z" fill="#F5C443" />
+      <circle cx="56" cy="81" r="2.5" fill="#FFFFFF" />
+      <circle cx="65" cy="78" r="2" fill="#FFFFFF" />
+    </svg>
+  )
 }

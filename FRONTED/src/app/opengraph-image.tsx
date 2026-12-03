@@ -70,7 +70,7 @@ export default function OpenGraphImage() {
             fontWeight: 700,
           }}
         >
-          <span>FDA-Registered Facility · cGMP · ISO 22000 · 500-Unit Pilot MOQ</span>
+          <span>FDA-Registered · cGMP-Compliant · FSSC 22000 &amp; ISO 9001 · 500-Unit Pilot MOQ</span>
           <span>novapetnutra.com</span>
         </div>
       </div>

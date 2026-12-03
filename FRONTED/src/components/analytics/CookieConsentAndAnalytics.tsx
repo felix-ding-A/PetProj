@@ -11,6 +11,7 @@ const OPEN_EVENT = 'novapet:open-cookie-settings'
 
 const GA_ID = (process.env.NEXT_PUBLIC_GA_ID || '').replace(/[^a-zA-Z0-9_-]/g, '')
 const CLARITY_ID = (process.env.NEXT_PUBLIC_CLARITY_ID || '').replace(/[^a-zA-Z0-9_-]/g, '')
+const YANDEX_ID = (process.env.NEXT_PUBLIC_YANDEX_METRICA_ID || '').replace(/[^0-9]/g, '')
 
 export function CookieSettingsTrigger() {
   return (
@@ -88,6 +89,25 @@ export function CookieConsentAndAnalytics() {
         </Script>
       )}
 
+      {consent === 'all' && YANDEX_ID && (
+        <Script id="yandex-metrica-init" strategy="afterInteractive">
+          {`
+            (function(m,e,t,r,i,k,a){
+              m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+              m[i].l=1*new Date();
+              for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+              k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+            })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+            ym(${YANDEX_ID}, "init", {
+              clickmap: true,
+              trackLinks: true,
+              accurateTrackBounce: true,
+              webvisor: true
+            });
+          `}
+        </Script>
+      )}
+
       {/* Unobtrusive bottom-left GDPR Cookie Banner (clear of bottom-right WhatsApp button) */}
       {visible && (
         <aside
@@ -100,7 +120,7 @@ export function CookieConsentAndAnalytics() {
           </div>
           <p className="text-xs text-white/80 leading-relaxed">
             We use essential browser storage for your Quote Box and Cloudflare Turnstile security. Optional
-            analytics cookies (GA4 / Clarity) are only enabled if you click <strong>Accept All</strong>.{' '}
+            analytics cookies (GA4 / Clarity / Yandex Metrica) are only enabled if you click <strong>Accept All</strong>.{' '}
             <Link href="/privacy-policy" className="underline text-brand-goldText hover:text-white">
               Privacy &amp; Cookie Policy
             </Link>

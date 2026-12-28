@@ -22,46 +22,46 @@ const FLOOR_HERO_IMG =
 const IN_PROCESS_CONTROLS = [
   {
     line: 'Chewable Tablets & Soft Chews',
-    controls: 'Below-38°C cold extrusion · Water-activity (Aw) control · Hardness & friability checks',
+    controls: 'Stock & custom formulas · Piece weight, texture & jar/pouch seal checks',
   },
   {
-    line: 'Pet Capsules & Sprinkles',
-    controls: 'Low-humidity blending · ±3% automated weight-check encapsulation · Inline metal detection',
+    line: 'Pet Capsules',
+    controls: 'Standard gelatin or plant shells · Fill-weight verification & bottle sealing',
   },
   {
     line: 'Meal Toppers & Powders',
-    controls: 'Dehumidified room (<35% RH) · Uniform ribbon/V-blending · Desiccant & induction sealing',
+    controls: 'Controlled blending · Scoop tub or pouch filling · Desiccant & induction sealing',
   },
   {
-    line: 'Liquid Drops & Oils',
-    controls: 'Nitrogen-flushed bottling · UV-blocking amber or opaque packaging · Induction seal QC',
+    line: 'Liquid Supplements & Oils',
+    controls: 'Water, soybean oil & MCT oil bases · HDPE squeeze bottles, droppers or pumps · Leak checks',
   },
   {
     line: 'Nutritional Pastes & Gels',
-    controls: 'Vacuum emulsification · Consistency & viscosity verification · Barrier tube sealing',
+    controls: 'Uniform mixing · Smooth tube filling · Sealed barrier tubes & batch coding',
   },
 ]
 
 const FACILITY_FAQS = [
   {
-    question: 'Which pet supplement dosage forms do you manufacture?',
+    question: 'Do you only sell stock formulas, or can you manufacture our own recipe?',
     answer:
-      'We supply all 5 core pet supplement dosage forms: chewable tablets & cold-extruded soft chews, capsules (gelatin, HPMC, enteric, and twist-open sprinkles), meal topper powders & stick packs, liquid drops & oils, and nutritional pastes & gels.',
+      'Both. Our stock catalog provides practical, everyday commercial formulas starting at 500 units/SKU, and we also manufacture directly to customer-supplied formulas, active dosages, and packaging requirements under NDA.',
   },
   {
-    question: 'How do you maintain quality and prevent cross-contamination between runs?',
+    question: 'What quality systems cover your production?',
     answer:
-      'Production operates under cGMP-compliant, FSSC 22000-certified, and ISO 9001 quality management systems with raw-material quarantine, allergen line-clearance SOPs, and full batch traceability.',
+      'Products are supplied from FDA-registered, cGMP-compliant and FSSC 22000-certified facilities operating under ISO 9001 quality management systems, with batch COAs released per lot.',
   },
   {
-    question: 'What are the pilot MOQs and lead times across your lines?',
+    question: 'What are the pilot MOQs and packaging minimums?',
     answer:
-      'Stock private label pilots start at 500 jars or bottles per SKU (1,000 units for paste tubes) with typical production lead times of 18–28 days after artwork approval.',
+      'Stock formulas start at 500 jars or bottles per SKU (1,000 units for paste tubes) using standard white or amber packaging. Custom-colored bottles or Pantone caps typically start at 10,000 units per color.',
   },
   {
-    question: 'Do you support DDP shipping and Amazon FBA prep?',
+    question: 'Do you handle Amazon AWD / FBA prep and DDP sea shipping?',
     answer:
-      'Yes. We provide FBA/3PL prep including FNSKU labeling, lot/expiry coding, induction sealing, master carton labeling, and DDP palletized delivery to US, EU, and UK warehouses.',
+      'Yes. We handle labeling, shrink film, SKU/FNSKU barcodes, individual retail boxes, master cartons, and all-in duty-paid DDP sea or air delivery to US, EU, and UK warehouses.',
   },
 ]
 

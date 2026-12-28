@@ -26,40 +26,40 @@ const PRIVATE_LABEL_BENCHMARKS = [
     href: '/private-label/chewable-tablet',
     moq: '500 jars / SKU',
     leadTime: '21–28 days',
-    packaging: 'PET / PCR jars or stand-up barrier pouches',
-    keySpec: '<38°C cold extrusion · Aw & friability control',
+    packaging: 'Standard PET/HDPE jars or pouches',
+    keySpec: 'Stock joint, gut, calming & daily formulas (customizable)',
   },
   {
-    format: 'Pet & Sprinkle Capsules',
+    format: 'Pet Capsules',
     href: '/private-label/capsule',
     moq: '500 bottles / SKU',
     leadTime: '18–25 days',
-    packaging: 'Amber PET/HDPE bottles or aluminum blisters',
-    keySpec: 'Gelatin, HPMC, enteric & twist-open shells',
+    packaging: 'Standard HDPE or amber bottles',
+    keySpec: 'Standard gelatin or plant shells; powder fills',
   },
   {
     format: 'Meal Toppers & Powders',
     href: '/private-label/powder',
     moq: '500 units / SKU',
     leadTime: '18–25 days',
-    packaging: 'Scoop tubs or single-serve stick packs',
-    keySpec: '<35% RH dehumidified blending · uniform dispersion',
+    packaging: 'Scoop tubs or single-serve pouches/sticks',
+    keySpec: 'Practical daily topper & functional blends',
   },
   {
-    format: 'Liquid Drops & Oils',
+    format: 'Liquid Supplements & Oils',
     href: '/private-label/drops',
     moq: '500 bottles / SKU',
     leadTime: '20–28 days',
-    packaging: 'UV amber droppers or metered pump bottles',
-    keySpec: 'Nitrogen-flushed filling · leak-tested closures',
+    packaging: 'Food-grade HDPE squeeze bottles, droppers or pumps',
+    keySpec: 'Water-based, soybean oil or MCT oil bases (chicken/salmon flavors)',
   },
   {
     format: 'Nutritional Pastes & Gels',
     href: '/private-label/paste',
     moq: '1,000 tubes / SKU',
     leadTime: '21–30 days',
-    packaging: 'ABL/PBL laminated tubes or oral syringes',
-    keySpec: 'Vacuum emulsification · sealed barrier tubes',
+    packaging: 'Standard laminated squeeze tubes',
+    keySpec: 'Ready-made malt, nutrition & oral care pastes',
   },
 ]
 
@@ -67,27 +67,27 @@ const PRIVATE_LABEL_FAQS = [
   {
     question: 'What is the minimum order quantity (MOQ) for private label pet supplements?',
     answer:
-      'Stock private label formulas start at 500 jars or bottles per SKU (1,000 units for paste tubes) so emerging brands can validate market demand with low inventory risk before scaling up.',
+      'Stock private label formulas start at 500 jars or bottles per SKU (1,000 units for paste tubes) using standard white or amber packaging. Custom-colored bottles or Pantone caps require higher packaging MOQs (typically 10,000 units per color).',
   },
   {
-    question: 'Do 500-unit private label pilot batches include a Certificate of Analysis (COA)?',
+    question: 'Are your stock formulas fixed, or can we adjust them to our own recipe?',
     answer:
-      'Yes. Every production batch is released with a full lot COA covering active specifications, heavy metals, and microbiology, with independent ISO/IEC 17025 third-party lab testing available upon request.',
+      'Our stock catalog offers practical, everyday commercial formulas for fast launch. If you want higher active levels, a different carrier oil, or your own custom recipe, we can produce directly to your formula specifications.',
   },
   {
-    question: 'How is private label pet supplement pricing calculated?',
+    question: 'What is included in your turnkey private label pricing?',
     answer:
-      'Unit pricing depends on dosage form, active ingredient load, pack count, packaging tier, and order volume. Share your target SKU and quantity to receive a clear line-item quote for pilot and scale tiers.',
+      'We provide clear line-item quotes separating product/filling (EXW), bottle/jar & cap, label & retail box, FNSKU/barcode prep, and optional all-in DDP sea or air freight to your warehouse.',
   },
   {
-    question: 'Can you review our label artwork for US, EU, or UK compliance?',
+    question: 'Do private label batches include a Certificate of Analysis (COA)?',
     answer:
-      'Yes. We supply packaging dielines and review Guaranteed Analysis formatting and feed-label conventions for US (AAFCO profile references), EU, and UK markets prior to printing.',
+      'Yes. Every production batch is released with a lot COA, with independent ISO/IEC 17025 third-party lab testing available upon request.',
   },
   {
-    question: 'Can we start with private label and upgrade our top seller to a custom OEM formula later?',
+    question: 'Can you ship directly to Amazon AWD / FBA or US, EU & UK 3PL warehouses?',
     answer:
-      'Yes. Many brands validate channel demand with a 500-unit private label pilot first, then transition their top-selling SKU into an NDA-protected custom OEM formula.',
+      'Yes. We handle shrink film, SKU/FNSKU barcodes, individual retail boxes, master cartons, and duty-paid DDP sea or air delivery right to your designated warehouse.',
   },
 ]
 

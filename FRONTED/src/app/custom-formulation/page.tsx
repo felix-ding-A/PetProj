@@ -22,62 +22,62 @@ const RD_LAB_IMG =
 
 const CUSTOM_MILESTONES = [
   {
-    stage: '1. Feasibility & Mutual NDA',
+    stage: '1. Formula Review & Mutual NDA',
     timeline: 'Days 1–2',
-    deliverable: 'Signed Mutual NDA, species safety screening, active compatibility & quote',
-    ownership: '100% client brief protection',
+    deliverable: 'Signed Mutual NDA, raw material feasibility check & transparent EXW / DDP quote',
+    ownership: 'Your formula stays confidential',
   },
   {
-    stage: '2. Bench Prototyping & Palatability',
+    stage: '2. Sample Preparation',
     timeline: '7–10 Business Days',
-    deliverable: 'Physical bench samples shipped via DHL Express for texture, aroma & acceptance sign-off',
-    ownership: 'Iterative texture & flavor tuning',
+    deliverable: 'Bench samples shipped via DHL Express to confirm flavor, texture, and format',
+    ownership: 'Adjustments before bulk production',
   },
   {
-    stage: '3. Packaging, Label Check & Pre-Production QC',
+    stage: '3. Packaging, Labels & Pre-Production Sign-Off',
     timeline: 'Prior to Bulk Run',
-    deliverable: 'Packaging selection, dielines, US (AAFCO profile) / EU / UK label review & formula sign-off',
+    deliverable: 'Standard jar/bottle/pouch setup (custom colored bottles/caps at 10,000+ MOQ), dielines & FNSKU/retail box check',
     ownership: 'Locked production specification',
   },
   {
-    stage: '4. Pilot & Bulk cGMP Production',
+    stage: '4. Bulk Production & Lot COA',
     timeline: '25–35 Days',
-    deliverable: '1,500–2,000+ unit production run + full lot COA (optional ISO/IEC 17025 lab testing)',
-    ownership: '100% client-owned custom formula IP',
+    deliverable: 'cGMP batch production, retail packing, lot COA (optional third-party ISO/IEC 17025 testing) & DDP shipping',
+    ownership: 'Manufactured exclusively to your formula',
   },
   {
-    stage: '5. Shelf-Life Stability Testing',
+    stage: '5. Shelf-Life Stability Testing (Optional)',
     timeline: 'Per Target Shelf Life (12+ Months)',
-    deliverable: 'Real-time shelf-life stability tracking aligned with the product’s intended shelf life',
-    ownership: 'Ongoing stability verification',
+    deliverable: 'Ongoing stability tracking matched to your product’s intended shelf life when required',
+    ownership: 'Quoted separately by scope',
   },
 ]
 
 const CUSTOM_FAQS = [
   {
-    question: 'Do we own 100% of our custom pet supplement formula IP?',
+    question: 'Can you manufacture according to our own custom formula?',
     answer:
-      'Yes. Every custom R&D project is protected by a Mutual NDA, and you retain 100% intellectual property ownership of your custom-developed formula once R&D milestones are met.',
+      'Yes. While our stock private label catalog covers practical, everyday commercial formulas, we regularly manufacture to customer-supplied formulas—matching your target active milligrams, carrier base, flavor, and serving size under a Mutual NDA.',
   },
   {
-    question: 'What is the typical MOQ for a custom OEM pet supplement?',
+    question: 'Do we keep ownership of our custom formula?',
     answer:
-      'Custom OEM formulations typically start at 1,500–2,000 units per SKU depending on the dosage form and packaging. R&D, sampling, and shelf-life stability testing are quoted transparently based on your formula scope.',
+      'Yes. We sign a Mutual NDA before reviewing your formula sheet, and any custom formula you provide or commission is produced strictly for your brand and never added to our stock catalog.',
   },
   {
-    question: 'Can you formulate grain-free, chicken-free, or feline-safe custom bases?',
+    question: 'What is the typical MOQ for custom formulas and custom packaging?',
     answer:
-      'Yes. Our R&D team develops grain-free chickpea or sweet potato soft chew matrices, duck/salmon/plant-based flavor systems, and species-screened formulas tailored for dogs, cats, or small pets.',
+      'Custom formula runs typically start at 1,500–2,000 units per SKU depending on the dosage form (stock formulas start at 500 units/SKU). Standard white or amber bottles/jars work at low MOQs, while custom Pantone-colored bottles or caps generally require 10,000 units per color.',
   },
   {
-    question: 'How do you protect heat-sensitive probiotics and marine omega-3s?',
+    question: 'Can we start with a stock formula first and customize later?',
     answer:
-      'Soft chews are formed via below-38°C cold extrusion with water-activity (Aw) control, probiotic capsules can use acid-resistant enteric HPMC shells, and liquid oils are bottled with nitrogen flushing.',
+      'Yes. Many brands start with our ready-made stock formulas at 500 units/SKU to test market demand, then adjust active levels, carriers, or flavors on their next reorder once sales are proven.',
   },
   {
-    question: 'Should we start with custom OEM or validate with private label first?',
+    question: 'Do you handle retail boxes, FNSKU barcodes, and DDP shipping?',
     answer:
-      'If you already have validated demand or need an exclusive active system, custom OEM builds a proprietary asset right away. Many emerging brands validate demand with a 500-unit private label pilot first, then transition their winning SKU to custom OEM.',
+      'Yes. We provide complete turnkey packing—labels, shrink film, SKU/FNSKU barcodes, individual retail boxes, master cartons—and DDP sea or air delivery directly to Amazon AWD/FBA or 3PL warehouses.',
   },
 ]
 
@@ -125,9 +125,9 @@ export default async function CustomFormulationPage() {
               Custom Pet Supplement <span className="text-brand-goldText">Formulation Matrix</span>
             </h1>
             <p className="text-sm sm:text-base text-white/85 mt-3 max-w-2xl leading-relaxed">
-              Build proprietary, NDA-protected pet supplements with our in-house R&amp;D chemists—combining
-              species-specific toxicology screening, natural palatability engineering, and cGMP scale-up across
-              5 dosage forms.
+              Send us your own formula sheet or adapt one of our proven commercial bases. Under a Mutual NDA,
+              we source the ingredients, prepare samples, handle retail packaging and FNSKU prep, and produce
+              across 5 pet supplement dosage forms.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link

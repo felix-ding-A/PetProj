@@ -42,10 +42,10 @@ const EXPORT_COMPLIANCE_MATRIX = [
 ]
 
 const LOT_TEST_SCOPE = [
-  { category: 'Active Specification Check', method: 'Active identity & specification verification per formula', timing: 'Every finished lot' },
+  { category: 'Active Specification Check', method: 'Formula ingredient & specification verification', timing: 'Every finished lot' },
   { category: 'Heavy Metals Panel', method: 'Lead (Pb), Arsenic (As), Cadmium (Cd), Mercury (Hg)', timing: 'Every finished lot' },
-  { category: 'Microbiology & Pathogens', method: 'Salmonella, E. coli, yeast, and mold screening', timing: 'Every finished lot' },
-  { category: 'Format-Specific Physics', method: 'Water activity (Aw), hardness/friability, weight & seal integrity', timing: 'In-process + release' },
+  { category: 'Microbiology Screening', method: 'Standard microbial & pathogen checks prior to release', timing: 'Every finished lot' },
+  { category: 'Packaging & Seal QC', method: 'Fill weight, cap/induction seal & carton label inspection', timing: 'In-process + release' },
 ]
 
 const COMPLIANCE_FAQS = [

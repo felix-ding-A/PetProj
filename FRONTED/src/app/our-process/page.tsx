@@ -18,48 +18,48 @@ const FACILITY_LINE_IMG =
 const STEPS = [
   {
     step: '01',
-    title: 'Formula Brief, Consultation & Mutual NDA',
+    title: 'Formula Selection or Custom Brief & NDA',
     timeline: 'Days 1–2',
-    deliverable: 'Signed Mutual NDA + itemized quote + species safety screening',
-    qcGate: 'Verify active compatibility, target COGS, and US/EU/UK label requirements',
+    deliverable: 'Signed Mutual NDA + itemized EXW / DDP quote',
+    qcGate: 'Confirm stock base or customer-supplied formula, pack size & target MOQ',
     details:
-      'Share your existing formula, reference benchmark, or concept through our RFQ form. We sign a Mutual NDA upfront and review species safety exclusions, active targets, and packaging scope before bench work begins.',
+      'Choose a ready-made commercial formula from our catalog or send us your own formula sheet and active dosages. We sign a Mutual NDA and return a clear breakdown covering product, packaging, and DDP freight.',
   },
   {
     step: '02',
-    title: 'Bench R&D & Palatability Sampling',
+    title: 'Sample Confirmation',
     timeline: '7–10 Business Days',
-    deliverable: 'Physical bench prototypes dispatched via DHL Express',
-    qcGate: 'Approve chew texture, aroma, powder flow, or liquid/paste consistency',
+    deliverable: 'Physical samples shipped via DHL Express',
+    qcGate: 'Verify flavor, texture, serving size & container fit before bulk production',
     details:
-      'Our chemists compound bench prototypes across your chosen dosage format (chewable tablet/soft chew, capsule, powder, drop, or paste) and ship samples via DHL Express for acceptance testing.',
+      'We prepare samples in your chosen format (soft chews, capsules, powders, liquids, or pastes) and ship them to your team so you can check appearance, flavor, and usability firsthand.',
   },
   {
     step: '03',
-    title: 'Packaging, Artwork & Pre-Press Label Review',
+    title: 'Packaging, Labels & Barcode Prep',
     timeline: 'Prior to Bulk Run',
-    deliverable: 'Exact container dielines + pre-press label check',
-    qcGate: 'Guaranteed Analysis formatting for US (AAFCO profile references), EU, or UK feed-label norms',
+    deliverable: 'Container dielines, label proofs, retail boxes & SKU/FNSKU layout',
+    qcGate: 'Confirm bottle/jar specs (500 MOQ standard; 10,000+ for custom colors) & label details',
     details:
-      'Select PET or PCR jars, barrier pouches, calibrated droppers, metered pumps, or ABL tubes. We provide dielines and check label formatting before print plates are locked.',
+      'Select standard white/amber jars, food-grade HDPE squeeze bottles, pouches, or tubes. We provide exact dielines and confirm shrink film, barcode placement, and label formatting before printing.',
   },
   {
     step: '04',
-    title: 'cGMP Bulk Manufacturing & In-Process QC',
+    title: 'cGMP Production & Quality Checks',
     timeline: '18–35 Days',
-    deliverable: 'Batch manufacturing records + full lot genealogy',
-    qcGate: '<38°C cold extrusion, water-activity (Aw) control, <35% RH powder blending, ±3% check-weighing & metal detection',
+    deliverable: 'Batch production records & finished retail-packed goods',
+    qcGate: 'Raw material inspection, batch weight/fill checks, induction sealing & carton QC',
     details:
-      'Incoming raw materials are quarantined and verified prior to batching. Production runs in FDA-registered, cGMP-compliant and FSSC 22000-certified facilities under ISO 9001 systems with continuous in-process checks.',
+      'Production runs in FDA-registered, cGMP-compliant and FSSC 22000-certified facilities under ISO 9001 systems, with incoming material checks, fill-weight verification, and final packaging inspection.',
   },
   {
     step: '05',
-    title: 'Lot COA Release & Global DDP Logistics',
+    title: 'Lot COA Release & DDP Delivery',
     timeline: 'Pre-Dispatch',
-    deliverable: 'Full lot COA (optional ISO/IEC 17025 lab testing) + FBA/3PL prep & DDP shipping',
-    qcGate: 'Active specs, heavy metals (Pb, As, Cd, Hg), microbiology & final carton inspection',
+    deliverable: 'Lot COA (optional third-party ISO/IEC 17025 lab testing) + DDP sea/air freight',
+    qcGate: 'COA sign-off, master carton packing & customs clearance',
     details:
-      'Every finished batch is released with a complete lot COA, with independent ISO/IEC 17025 third-party lab testing available upon request. Upon COA sign-off, we complete FBA/3PL prep and dispatch via air or ocean DDP.',
+      'Each finished batch ships with a lot COA, with independent ISO/IEC 17025 third-party testing available on request. We complete FBA/AWD carton prep and deliver duty-paid via sea or air freight.',
   },
 ]
 

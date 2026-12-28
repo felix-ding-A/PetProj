@@ -13,7 +13,10 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const DEFAULT_KEY_PATH = path.resolve(import.meta.dirname, '..', '.secrets', 'gsc-service-account.json')
+const SECRETS_DIR = path.resolve(import.meta.dirname, '..', '.secrets')
+const DEFAULT_KEY_PATH = fs.existsSync(path.join(SECRETS_DIR, 'pet-gsc-service-account.json'))
+  ? path.join(SECRETS_DIR, 'pet-gsc-service-account.json')
+  : path.join(SECRETS_DIR, 'gsc-service-account.json')
 const KEY_PATH = process.env.GSC_KEY_PATH || DEFAULT_KEY_PATH
 const DEFAULT_SITE = process.env.GSC_SITE_URL || 'sc-domain:novapetnutra.com'
 const SCOPE = 'https://www.googleapis.com/auth/webmasters.readonly'

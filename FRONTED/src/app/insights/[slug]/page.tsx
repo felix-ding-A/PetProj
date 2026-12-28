@@ -58,8 +58,18 @@ export default async function InsightArticlePage({
   const { slug } = await params
   const [post, allArticles] = await Promise.all([getInsightBySlug(slug), getInsights()])
   if (!post) notFound()
-  const relatedArticles = allArticles.filter((a) => a.slug !== post.slug).slice(0, 2)
+  const otherArticles = allArticles.filter((a) => a.slug !== post.slug)
+  const sameCategory = otherArticles.filter((a) => a.category === post.category)
+  const diffCategory = otherArticles.filter((a) => a.category !== post.category)
+  const slugHash = Array.from(post.slug).reduce((acc, ch) => acc + ch.charCodeAt(0), 0)
+  const rotate = <T,>(arr: T[], offset: number): T[] =>
+    arr.length <= 1 ? arr : [...arr.slice(offset % arr.length), ...arr.slice(0, offset % arr.length)]
+  const relatedArticles = [
+    ...rotate(sameCategory, slugHash),
+    ...rotate(diffCategory, slugHash),
+  ].slice(0, 3)
 
+  const isOrgAuthor = /team|novapet|nutra|biotech/i.test(post.author || '')
   const articleJsonLd: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -67,7 +77,9 @@ export default async function InsightArticlePage({
     description: post.excerpt,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt || post.publishedAt,
-    author: { '@type': 'Person', name: post.author },
+    author: isOrgAuthor
+      ? { '@type': 'Organization', name: post.author, url: SITE_URL }
+      : { '@type': 'Person', name: post.author },
     publisher: { '@type': 'Organization', name: 'NovaPet Nutra', url: SITE_URL },
     mainEntityOfPage: `${SITE_URL}/insights/${post.slug}`,
   }
@@ -158,8 +170,8 @@ export default async function InsightArticlePage({
 
         {relatedArticles.length > 0 && (
           <div className="mt-10 pt-8 border-t border-brand-border">
-            <h2 className="text-lg font-extrabold text-brand-ink mb-4">More Formulation Guides</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <h2 className="text-lg font-extrabold text-brand-ink mb-4">Related Manufacturing &amp; Formulation Guides</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {relatedArticles.map((ra) => (
                 <Link
                   key={ra.slug}

@@ -104,7 +104,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const post of insights) {
     entries.push({
       url: `${SITE_URL}/insights/${post.slug}`,
-      lastModified: new Date(post.publishedAt),
+      lastModified: new Date(post.updatedAt || post.publishedAt),
       changeFrequency: 'monthly',
       priority: 0.7,
     })

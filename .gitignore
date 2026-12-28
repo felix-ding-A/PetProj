@@ -12,3 +12,9 @@ build
 .DS_Store
 Thumbs.db
 
+# Local SEO content automation & working drafts (keep out of Git)
+FRONTED/content-queue/
+FRONTED/scripts/article-pipeline/
+FRONTED/NovaPetNutra_内容策略中枢三表.xlsx
+
+

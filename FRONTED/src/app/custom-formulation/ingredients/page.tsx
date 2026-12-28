@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   description:
     'Explore 8 pet-safe nutraceutical ingredient classes: probiotics, joint actives, omega lipids, botanicals, functional mushrooms, and amino acids.',
   alternates: { canonical: '/custom-formulation/ingredients' },
+  robots: { index: false, follow: true },
 }
 
 export default async function IngredientsIndexPage() {

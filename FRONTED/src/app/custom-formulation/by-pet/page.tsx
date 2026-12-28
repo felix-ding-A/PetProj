@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   description:
     'Species-specific OEM/ODM pet supplement formulation for dogs, cats, small pets, poultry, and horses.',
   alternates: { canonical: '/custom-formulation/by-pet' },
+  robots: { index: false, follow: true },
 }
 
 export default async function ByPetIndexPage() {

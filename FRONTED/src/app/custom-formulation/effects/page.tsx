@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   description:
     'Formulate across compliant pet wellness categories: joint mobility, digestive probiotics, skin & coat, hairball control, dental care, and calming.',
   alternates: { canonical: '/custom-formulation/effects' },
+  robots: { index: false, follow: true },
 }
 
 export default async function EffectsIndexPage() {

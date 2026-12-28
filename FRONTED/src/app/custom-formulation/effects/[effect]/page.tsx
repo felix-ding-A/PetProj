@@ -24,6 +24,7 @@ export async function generateMetadata({
     title: item.metaTitle,
     description: item.metaDescription,
     alternates: { canonical: `/custom-formulation/effects/${item.slug}` },
+    robots: { index: false, follow: true },
   }
 }
 

@@ -26,6 +26,7 @@ export async function generateMetadata({
     title: item.metaTitle,
     description: item.metaDescription,
     alternates: { canonical: `/custom-formulation/by-pet/${item.slug}` },
+    robots: { index: false, follow: true },
   }
 }
 

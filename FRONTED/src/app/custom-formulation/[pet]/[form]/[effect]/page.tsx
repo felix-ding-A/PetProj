@@ -10,7 +10,6 @@ import {
   getPetBySlug,
   getPets,
   getProductsByForm,
-  isIndexableMatrixCombo,
 } from '@/lib/data'
 import type { DosageShortSlug } from '@/lib/data/types'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
@@ -52,13 +51,11 @@ export async function generateMetadata({
     0,
     159
   )
-  const indexable = isIndexableMatrixCombo(petData.slug, formData.shortSlug, effectData.slug)
-
   return {
     title,
     description: desc,
     alternates: { canonical: `/custom-formulation/${petData.slug}/${formData.shortSlug}/${effectData.slug}` },
-    robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
+    robots: { index: false, follow: true },
   }
 }
 

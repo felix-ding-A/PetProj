@@ -11,7 +11,7 @@ export const DOSAGE_FORMS_SEED: DosageFormData[] = [
       'From bone-shaped compressed tablets to no-heat cold-extruded soft chews, our cGMP lines preserve live probiotics, omega-3s, and joint actives while masking bitter botanicals.',
     moq: '500 jars (Private Label) / 2,000 jars (Custom OEM)',
     leadTime: '21–28 days after artwork approval',
-    skuSummary: '23 turnkey categories · 168+ base formulas',
+    skuSummary: '20 turnkey categories · 137+ base formulas',
     whyChoosePoints: [
       {
         title: 'Palatability & Bitter-Note Masking',
@@ -163,7 +163,7 @@ export const DOSAGE_FORMS_SEED: DosageFormData[] = [
       'Zero-heat dry blending preserves maximum active density per scoop. Engineered for rapid dissolution, anti-caking stability, and instant kibble adhesion.',
     moq: '500 tubs/pouches (Private Label) / 1,500 units (Custom OEM)',
     leadTime: '18–25 days after artwork approval',
-    skuSummary: '17 turnkey categories · 49+ base formulas',
+    skuSummary: '15 turnkey categories · 44+ base formulas',
     whyChoosePoints: [
       {
         title: 'Kibble-Adhesion & Palatability Engineering',
@@ -239,7 +239,7 @@ export const DOSAGE_FORMS_SEED: DosageFormData[] = [
       'Engineered for fast absorption and accurate daily dosing for cats, puppies, and senior pets. Our liquid suites handle both water-based botanical glycerites and cold-pressed marine/hemp oils.',
     moq: '500 bottles (Private Label) / 1,500 bottles (Custom OEM)',
     leadTime: '21–28 days after artwork approval',
-    skuSummary: '16 turnkey categories · 48+ liquid formulas',
+    skuSummary: '11 turnkey categories · 40+ liquid formulas',
     whyChoosePoints: [
       {
         title: 'Calibrated Dropper & Pump Accuracy',

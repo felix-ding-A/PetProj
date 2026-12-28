@@ -9,8 +9,8 @@ type ConsentChoice = 'all' | 'essential' | null
 const CONSENT_KEY = 'novapet-cookie-consent'
 const OPEN_EVENT = 'novapet:open-cookie-settings'
 
-const GA_ID = (process.env.NEXT_PUBLIC_GA_ID || '').replace(/[^a-zA-Z0-9_-]/g, '')
-const CLARITY_ID = (process.env.NEXT_PUBLIC_CLARITY_ID || '').replace(/[^a-zA-Z0-9_-]/g, '')
+const GA_ID = (process.env.NEXT_PUBLIC_GA_ID || 'G-R9YX7LZ7ZP').replace(/[^a-zA-Z0-9_-]/g, '')
+const CLARITY_ID = (process.env.NEXT_PUBLIC_CLARITY_ID || 'zn2ivt4hn4').replace(/[^a-zA-Z0-9_-]/g, '')
 const YANDEX_ID = (process.env.NEXT_PUBLIC_YANDEX_METRICA_ID || '').replace(/[^0-9]/g, '')
 
 export function CookieSettingsTrigger() {

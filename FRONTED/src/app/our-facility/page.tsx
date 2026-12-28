@@ -21,52 +21,47 @@ const FLOOR_HERO_IMG =
 
 const IN_PROCESS_CONTROLS = [
   {
-    line: 'Cold-Extruded Soft Chews',
-    controls: 'Barrel & die temp < 38°C · Water Activity Aw < 0.60 · Piece weight & friability checks',
+    line: 'Chewable Tablets & Soft Chews',
+    controls: 'Below-38°C cold extrusion · Water-activity (Aw) control · Hardness & friability checks',
   },
   {
-    line: 'Encapsulation & Sprinkles',
-    controls: 'Low-static blending · ±3% automated check-weighing · Inline ferrous/non-ferrous metal detection',
+    line: 'Pet Capsules & Sprinkles',
+    controls: 'Low-humidity blending · ±3% automated weight-check encapsulation · Inline metal detection',
   },
   {
-    line: 'Meal Toppers & Stick Packs',
-    controls: 'Dehumidified room < 35% RH · 80–120 mesh check-sieve · Rare-earth magnet traps · Bulk density scoop calibration',
+    line: 'Meal Toppers & Powders',
+    controls: 'Dehumidified room (<35% RH) · Uniform ribbon/V-blending · Desiccant & induction sealing',
   },
   {
-    line: 'Liquid Drops & Marine Oils',
-    controls: 'Food-grade nitrogen tank & headspace purge · Peroxide Value (PV) verification · Digital cap-torque & induction seal QC',
+    line: 'Liquid Drops & Oils',
+    controls: 'Nitrogen-flushed bottling · UV-blocking amber or opaque packaging · Induction seal QC',
   },
   {
     line: 'Nutritional Pastes & Gels',
-    controls: 'Vacuum high-shear emulsification · 4°C–40°C thermal cycle stability · Ultrasonic ABL/PBL tube crimping',
+    controls: 'Vacuum emulsification · Consistency & viscosity verification · Barrier tube sealing',
   },
 ]
 
 const FACILITY_FAQS = [
   {
-    question: 'Are all five pet supplement dosage forms manufactured inside your own facility?',
+    question: 'Which pet supplement dosage forms do you manufacture?',
     answer:
-      'Yes. We operate dedicated in-house lines for cold-extruded soft chews/chewable tablets, capsules (gelatin, HPMC, twist-open sprinkles), powders/stick packs, liquid drops/oils, and vacuum-emulsified pastes/gels under one cGMP quality system.',
+      'We supply all 5 core pet supplement dosage forms: chewable tablets & cold-extruded soft chews, capsules (gelatin, HPMC, enteric, and twist-open sprinkles), meal topper powders & stick packs, liquid drops & oils, and nutritional pastes & gels.',
   },
   {
-    question: 'Can we verify the factory via a live video walkthrough or on-site audit?',
+    question: 'How do you maintain quality and prevent cross-contamination between runs?',
     answer:
-      'Yes. We welcome both live video walkthroughs of our active production suites and scheduled on-site audits in Xi’an, Shaanxi, China—alongside full legal entity and D-U-N-S® (975262249) credential verification.',
+      'Production operates under cGMP-compliant, FSSC 22000-certified, and ISO 9001 quality management systems with raw-material quarantine, allergen line-clearance SOPs, and full batch traceability.',
   },
   {
-    question: 'How do you prevent cross-contamination between dog, cat, and allergen-sensitive batches?',
+    question: 'What are the pilot MOQs and lead times across your lines?',
     answer:
-      'Every line changeover follows documented wet/dry sanitation SOPs, swab clearance checks, and raw-material quarantine before the next formula is released to batching.',
+      'Stock private label pilots start at 500 jars or bottles per SKU (1,000 units for paste tubes) with typical production lead times of 18–28 days after artwork approval.',
   },
   {
-    question: 'What is the minimum and maximum order capacity at your facility?',
+    question: 'Do you support DDP shipping and Amazon FBA prep?',
     answer:
-      'Private label pilot runs start at 500 units per SKU (1,000 units for laminated paste tubes), scaling cleanly through 5,000–20,000+ unit wholesale runs without changing plants or re-qualifying tooling.',
-  },
-  {
-    question: 'Do you handle export palletizing and DDP shipping directly to US, EU, UK, and AU 3PLs?',
-    answer:
-      'Yes. Our warehouse team prepares ISTA-ready master cartons, FBA/3PL pallet labels, export customs filings, and door-to-warehouse DDP air or ocean shipments.',
+      'Yes. We provide FBA/3PL prep including FNSKU labeling, lot/expiry coding, induction sealing, master carton labeling, and DDP palletized delivery to US, EU, and UK warehouses.',
   },
 ]
 

@@ -22,44 +22,44 @@ const PILOT_BATCH_IMG =
 
 const PRIVATE_LABEL_BENCHMARKS = [
   {
-    format: 'Cold-Extruded Soft Chews',
+    format: 'Chewable Tablets & Soft Chews',
     href: '/private-label/chewable-tablet',
-    moq: '500 units / SKU',
-    leadTime: '18–25 days',
-    packaging: 'PET / PCR jars or stand-up zipper pouches',
-    keySpec: '<38°C extrusion · Aw < 0.60',
+    moq: '500 jars / SKU',
+    leadTime: '21–28 days',
+    packaging: 'PET / PCR jars or stand-up barrier pouches',
+    keySpec: '<38°C cold extrusion · Aw & friability control',
   },
   {
-    format: 'Pet & Feline Sprinkle Capsules',
+    format: 'Pet & Sprinkle Capsules',
     href: '/private-label/capsule',
-    moq: '500 units / SKU',
+    moq: '500 bottles / SKU',
     leadTime: '18–25 days',
-    packaging: 'Amber HDPE bottles or foil blisters',
-    keySpec: 'Gelatin, HPMC & twist-open shells',
+    packaging: 'Amber PET/HDPE bottles or aluminum blisters',
+    keySpec: 'Gelatin, HPMC, enteric & twist-open shells',
   },
   {
-    format: 'Meal Toppers & Stick Packs',
+    format: 'Meal Toppers & Powders',
     href: '/private-label/powder',
     moq: '500 units / SKU',
-    leadTime: '15–20 days',
-    packaging: 'Calibrated scoop tubs or foil stick packs',
-    keySpec: '<35% RH blending · 80–120 mesh',
+    leadTime: '18–25 days',
+    packaging: 'Scoop tubs or single-serve stick packs',
+    keySpec: '<35% RH dehumidified blending · uniform dispersion',
   },
   {
-    format: 'Liquid Drops & Marine Oils',
+    format: 'Liquid Drops & Oils',
     href: '/private-label/drops',
-    moq: '500 units / SKU',
-    leadTime: '20–30 days',
-    packaging: 'UV amber droppers or 2mL metered pumps',
-    keySpec: 'Nitrogen flushing · PV/TOTOX control',
+    moq: '500 bottles / SKU',
+    leadTime: '20–28 days',
+    packaging: 'UV amber droppers or metered pump bottles',
+    keySpec: 'Nitrogen-flushed filling · leak-tested closures',
   },
   {
-    format: 'Nutritional Pastes & Dental Gels',
+    format: 'Nutritional Pastes & Gels',
     href: '/private-label/paste',
-    moq: '1,000 units / SKU',
-    leadTime: '20–30 days',
-    packaging: 'ABL/PBL tubes or 60mL equine syringes',
-    keySpec: 'Vacuum emulsification · 4–40°C stability',
+    moq: '1,000 tubes / SKU',
+    leadTime: '21–30 days',
+    packaging: 'ABL/PBL laminated tubes or oral syringes',
+    keySpec: 'Vacuum emulsification · sealed barrier tubes',
   },
 ]
 
@@ -67,27 +67,27 @@ const PRIVATE_LABEL_FAQS = [
   {
     question: 'What is the minimum order quantity (MOQ) for private label pet supplements?',
     answer:
-      'Pilot MOQs start at 500 units per SKU for stock private label soft chews, capsules, meal topper powders, and liquid drops, and 1,000 units for laminated paste tubes. This lets emerging brands validate repeat purchase rates before scaling to 5,000–20,000+ units.',
+      'Stock private label formulas start at 500 jars or bottles per SKU (1,000 units for paste tubes) so emerging brands can validate market demand with low inventory risk before scaling up.',
   },
   {
-    question: 'Do 500-unit private label pilot batches still include a third-party COA?',
+    question: 'Do 500-unit private label pilot batches include a Certificate of Analysis (COA)?',
     answer:
-      'Yes. Every shipped production lot—including 500-unit pilot runs—can be accompanied by an ISO/IEC 17025 accredited lab Certificate of Analysis covering active potency, heavy metals, and microbiology.',
+      'Yes. Every production batch is released with a full lot COA covering active specifications, heavy metals, and microbiology, with independent ISO/IEC 17025 third-party lab testing available upon request.',
   },
   {
-    question: 'How much does private label pet supplement manufacturing cost per unit?',
+    question: 'How is private label pet supplement pricing calculated?',
     answer:
-      'Turnkey private label units typically range from $1.80 to $6.50 per jar or pouch at 500-unit pilot volume depending on dosage form, active load, and packaging tier, dropping 18%–30% as order volume scales into 3,000–10,000+ units.',
+      'Unit pricing depends on dosage form, active ingredient load, pack count, packaging tier, and order volume. Share your target SKU and quantity to receive a clear line-item quote for pilot and scale tiers.',
   },
   {
-    question: 'Can you review our label artwork for US, EU, UK, or Australia compliance?',
+    question: 'Can you review our label artwork for US, EU, or UK compliance?',
     answer:
-      'Yes. We supply exact packaging dielines and run a pre-press compliance review checking Guaranteed Analysis formatting, ingredient declarations, and compliant structure/function phrasing before printing.',
+      'Yes. We supply packaging dielines and review Guaranteed Analysis formatting and feed-label conventions for US (AAFCO profile references), EU, and UK markets prior to printing.',
   },
   {
     question: 'Can we start with private label and upgrade our top seller to a custom OEM formula later?',
     answer:
-      'Yes. Many clients launch 1–3 catalog SKUs at 500 units to validate channel demand, then transition their top-selling SKU into an NDA-protected custom OEM formula with custom shapes or exclusive active blends.',
+      'Yes. Many brands validate channel demand with a 500-unit private label pilot first, then transition their top-selling SKU into an NDA-protected custom OEM formula.',
   },
 ]
 
@@ -131,7 +131,7 @@ export default async function PrivateLabelOverviewPage() {
             <p className="text-sm sm:text-base text-white/85 mt-3 max-w-2xl leading-relaxed">
               Direct-from-factory private label &amp; white label pet supplement supplier offering{' '}
               {activeProducts.length} turnkey dog, cat, and small-pet categories across 5 in-house dosage lines
-              with wholesale 500-unit pilot MOQs and DDP delivery to US, EU, UK &amp; AU 3PLs.
+              with wholesale 500-unit pilot MOQs and DDP delivery to US, EU &amp; UK 3PLs.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link

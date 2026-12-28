@@ -20,46 +20,46 @@ const STEPS = [
     step: '01',
     title: 'Formula Brief, Consultation & Mutual NDA',
     timeline: 'Days 1–2',
-    deliverable: 'Signed Mutual NDA + 7-line itemized quote + species toxicology check',
-    qcGate: 'Verify active compatibility, target COGS, and destination market rules (US/EU/UK/AU)',
+    deliverable: 'Signed Mutual NDA + itemized quote + species safety screening',
+    qcGate: 'Verify active compatibility, target COGS, and US/EU/UK label requirements',
     details:
-      'Share your existing formula, reference benchmark, or concept through our RFQ form. We sign a Mutual NDA upfront and review species safety exclusions, active potency targets, and landed unit economics before bench work begins.',
+      'Share your existing formula, reference benchmark, or concept through our RFQ form. We sign a Mutual NDA upfront and review species safety exclusions, active targets, and packaging scope before bench work begins.',
   },
   {
     step: '02',
     title: 'Bench R&D & Palatability Sampling',
-    timeline: 'Days 3–10',
+    timeline: '7–10 Business Days',
     deliverable: 'Physical bench prototypes dispatched via DHL Express',
-    qcGate: 'Approve chew pliability, aroma, powder mesh adhesion, or pump viscosity',
+    qcGate: 'Approve chew texture, aroma, powder flow, or liquid/paste consistency',
     details:
-      'Our in-house chemists compound bench prototypes across your chosen dosage format (cold-extruded soft chew, sprinkle capsule, meal topper powder, liquid drop, or vacuum-emulsified paste) so you can evaluate real physical texture and pet acceptance.',
+      'Our chemists compound bench prototypes across your chosen dosage format (chewable tablet/soft chew, capsule, powder, drop, or paste) and ship samples via DHL Express for acceptance testing.',
   },
   {
     step: '03',
-    title: 'Packaging, Artwork & Pre-Press Compliance Review',
-    timeline: 'Days 11–15',
-    deliverable: 'Exact container dielines + signed pre-press compliance check',
-    qcGate: 'Zero drug claims, accurate Guaranteed Analysis & market-specific feed labeling',
+    title: 'Packaging, Artwork & Pre-Press Label Review',
+    timeline: 'Prior to Bulk Run',
+    deliverable: 'Exact container dielines + pre-press label check',
+    qcGate: 'Guaranteed Analysis formatting for US (AAFCO profile references), EU, or UK feed-label norms',
     details:
-      'Select PET or PCR jars, moisture-barrier pouches, calibrated droppers, metered pumps, or ABL tubes. We provide exact dielines and verify compliant label phrasing before print plates are locked so you avoid costly reprints.',
+      'Select PET or PCR jars, barrier pouches, calibrated droppers, metered pumps, or ABL tubes. We provide dielines and check label formatting before print plates are locked.',
   },
   {
     step: '04',
     title: 'cGMP Bulk Manufacturing & In-Process QC',
-    timeline: 'Days 16–28',
-    deliverable: 'Batch Manufacturing Record + retained factory lot samples',
-    qcGate: '<38°C extrusion, Aw < 0.60, <35% RH powder room, ±3% check-weighing & metal detection',
+    timeline: '18–35 Days',
+    deliverable: 'Batch manufacturing records + full lot genealogy',
+    qcGate: '<38°C cold extrusion, water-activity (Aw) control, <35% RH powder blending, ±3% check-weighing & metal detection',
     details:
-      'Incoming raw materials are quarantined and verified prior to batching. Production runs inside FDA-registered, cGMP-compliant and ISO 22000-certified rooms with continuous in-process monitoring and lot-retained samples archived for full shelf life.',
+      'Incoming raw materials are quarantined and verified prior to batching. Production runs in FDA-registered, cGMP-compliant and FSSC 22000-certified facilities under ISO 9001 systems with continuous in-process checks.',
   },
   {
     step: '05',
-    title: 'ISO-17025 Lab COA Release & Global DDP Logistics',
-    timeline: 'Days 29–32',
-    deliverable: 'Lot-specific ISO/IEC 17025 COA + export certificates + DDP pallet delivery',
-    qcGate: 'Potency, heavy metals, microbiology & ISTA-ready carton/pallet inspection',
+    title: 'Lot COA Release & Global DDP Logistics',
+    timeline: 'Pre-Dispatch',
+    deliverable: 'Full lot COA (optional ISO/IEC 17025 lab testing) + FBA/3PL prep & DDP shipping',
+    qcGate: 'Active specs, heavy metals (Pb, As, Cd, Hg), microbiology & final carton inspection',
     details:
-      'Finished lots undergo independent ISO/IEC 17025 potency, heavy metals, and microbiology verification. Once COA release is signed off, we complete Amazon FBA or 3PL carton prep and dispatch via air or ocean DDP.',
+      'Every finished batch is released with a complete lot COA, with independent ISO/IEC 17025 third-party lab testing available upon request. Upon COA sign-off, we complete FBA/3PL prep and dispatch via air or ocean DDP.',
   },
 ]
 
@@ -67,27 +67,22 @@ const PROCESS_FAQS = [
   {
     question: 'How long does a full private label or custom OEM run take from brief to dispatch?',
     answer:
-      'Stock private label pilots (500 units) typically complete in 18–25 days after artwork sign-off. Custom OEM projects add 4–8 weeks upfront for bench formulation, palatability trials, and accelerated stability verification before bulk filling.',
+      'Bench samples for custom formulas ship in 7–10 business days. Once formula and label artwork are approved, turnkey private label production completes in 18–25 days, and custom OEM runs complete in 25–35 days. Real-time shelf-life stability testing runs over the product’s target shelf life (typically 12+ months) and is scheduled separately.',
   },
   {
-    question: 'Can we inspect physical samples from the production line before bulk filling?',
+    question: 'Can we inspect physical samples before bulk production?',
     answer:
-      'Yes. We never move a new SKU into bulk production without your written approval on physical samples—covering chew texture, aroma, scoop calibration, induction seal integrity, and packaging fit.',
+      'Yes. We ship bench samples via DHL Express so your team can approve texture, aroma, and packaging fit before locking in bulk production.',
   },
   {
-    question: 'Can we conduct a remote video audit of your cGMP facility before placing an order?',
+    question: 'What quality systems and COA testing are included?',
     answer:
-      'Yes. You can schedule a live video walkthrough of our blending, below-38°C cold extrusion, encapsulation, liquid nitrogen-flushing, and QC rooms directly with our QA team.',
+      'Products are supplied from FDA-registered, cGMP-compliant and FSSC 22000-certified facilities under ISO 9001 systems. Every batch ships with a full lot COA, with independent ISO/IEC 17025 third-party testing available upon request.',
   },
   {
-    question: 'What happens if a batch does not meet potency or microbiology specifications?',
+    question: 'Can you ship directly to Amazon FBA or 3PL fulfillment centers?',
     answer:
-      'No batch is released for dispatch without passing all incoming, in-process, and finished-lot COA specifications. Any out-of-spec lot is quarantined and corrected at factory cost prior to shipment.',
-  },
-  {
-    question: 'Do you notify us before making any carrier, palatant, or packaging resin change?',
-    answer:
-      'Yes. Under our written change-control policy, no active supplier, carrier base, flavor system, or packaging resin is ever substituted without your prior written sign-off.',
+      'Yes. We support FBA prep including FNSKU labeling, lot/expiry coding, induction sealing, master carton labeling, and DDP palletized delivery to US, EU, and UK warehouses.',
   },
 ]
 

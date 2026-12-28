@@ -24,55 +24,50 @@ const EXPORT_COMPLIANCE_MATRIX = [
   {
     market: 'United States (US)',
     framework: 'FDA-registered facility · AAFCO model profiles · NASC-aligned',
-    labeling: 'Guaranteed Analysis, official AAFCO ingredient names, structure/function copy only',
-    documents: 'Batch COA (ISO/IEC 17025 option), lot coding, FBA carton & drop-test prep',
+    labeling: 'Guaranteed Analysis, AAFCO ingredient conventions, compliant structure/function wording',
+    documents: 'Full lot COA (optional ISO/IEC 17025 testing), lot/expiry coding, FBA carton prep',
   },
   {
     market: 'European Union & UK',
-    framework: 'EU Regulation (EC) No 767/2009 · Complementary Feed',
-    labeling: 'Analytical constituents, feed additive categories, EU/UK responsible business operator',
-    documents: 'Batch COA, Certificate of Origin, Export Health / Veterinary Certificate',
+    framework: 'EU/UK Complementary Feed guidelines',
+    labeling: 'Feed-material compliance review and additive registration checks',
+    documents: 'Full lot COA, export health documentation, commercial shipping pack',
   },
   {
-    market: 'Australia',
-    framework: 'DAFF Biosecurity & APVMA-compliant nutritional positioning',
-    labeling: 'Species feeding directions, non-therapeutic nutritional wording, batch traceability',
-    documents: 'Raw material origin declarations, thermal-process statements, lot COA',
+    market: 'Other International Markets',
+    framework: 'Destination-specific feed & import rules',
+    labeling: 'Reviewed per destination market brief prior to print release',
+    documents: 'Custom export documentation confirmed at RFQ stage',
   },
 ]
 
 const LOT_TEST_SCOPE = [
-  { category: 'Active Potency Assay', method: 'HPLC / ICP-OES / CFU plate count', timing: 'Every finished lot' },
+  { category: 'Active Specification Check', method: 'Active identity & specification verification per formula', timing: 'Every finished lot' },
   { category: 'Heavy Metals Panel', method: 'Lead (Pb), Arsenic (As), Cadmium (Cd), Mercury (Hg)', timing: 'Every finished lot' },
-  { category: 'Microbiology & Pathogens', method: 'Total Plate Count, Yeast & Mold, Salmonella, E. coli', timing: 'Every finished lot' },
-  { category: 'Format-Specific Physics', method: 'Water Activity (Aw < 0.60), Peroxide Value (PV), Friability, Torque', timing: 'In-process + release' },
+  { category: 'Microbiology & Pathogens', method: 'Salmonella, E. coli, yeast, and mold screening', timing: 'Every finished lot' },
+  { category: 'Format-Specific Physics', method: 'Water activity (Aw), hardness/friability, weight & seal integrity', timing: 'In-process + release' },
 ]
 
 const COMPLIANCE_FAQS = [
   {
     question: 'What is the difference between an FDA-registered facility and product endorsement?',
     answer:
-      'FDA facility registration confirms that our manufacturing site is listed with the FDA and open to inspection. Pet supplements do not receive individual agency product endorsement, so compliant labels state "Manufactured in an FDA-registered facility" without implying product endorsement.',
+      'FDA facility registration confirms that a manufacturing site is listed with the FDA and subject to inspection. Pet dietary supplements do not receive individual agency product endorsement, so compliant labels reference the facility status accurately without implying product endorsement.',
   },
   {
     question: 'Does every production lot ship with a Certificate of Analysis (COA)?',
     answer:
-      'Yes. Every production batch—including 500-unit pilot runs—receives a lot-specific COA matching the printed batch code on your jars, pouches, or bottles, with independent ISO/IEC 17025 accredited lab verification available on request.',
+      'Yes. Every finished batch ships with a complete lot COA covering active specifications, heavy metals, and microbiology, with independent ISO/IEC 17025 third-party lab testing available upon request.',
   },
   {
-    question: 'Do you check our label artwork before printing to prevent compliance holds?',
+    question: 'Do you check label formatting before printing?',
     answer:
-      'Yes. Our pre-press compliance review checks Guaranteed Analysis layout, species-specific feeding directions, and claim wording so you avoid unapproved drug claims or marketplace listing suppressions.',
-  },
-  {
-    question: 'How long do you archive retained factory samples from each production lot?',
-    answer:
-      'We archive sealed physical retain samples from every shipped lot in our climate-controlled QA room for the full labeled shelf life, allowing objective root-cause testing if any transit or storage question ever arises.',
+      'Yes. We review Guaranteed Analysis formatting and US (AAFCO profile references), EU, or UK feed-label conventions prior to print release.',
   },
   {
     question: 'Can you supply documentation for Amazon FBA and international 3PL intake?',
     answer:
-      'Yes. We provide lot-matched COAs, commercial invoices, packing lists, Certificates of Origin, and Export Health documentation aligned with US FBA, EU/UK, and Australian import intake requirements.',
+      'Yes. We provide lot-matched COAs, lot/expiry coding, FNSKU/carton prep, and export documentation for US, EU, and UK fulfillment centers.',
   },
 ]
 
@@ -89,7 +84,7 @@ export default async function QualityCompliancePage() {
     url: `${SITE_URL}/quality-compliance`,
     image: QC_HERO_IMG,
     description:
-      'cGMP, FSSC 22000, ISO 9001 quality systems, lot-level ISO/IEC 17025 COA testing, and US/EU/UK/Australia export compliance for B2B pet supplement brands.',
+      'cGMP, FSSC 22000, ISO 9001 quality systems, lot COAs with optional ISO/IEC 17025 lab testing, and US, EU & UK export compliance for B2B pet supplement brands.',
     publisher: {
       '@type': 'Organization',
       name: 'NovaPet Nutra',
@@ -118,7 +113,7 @@ export default async function QualityCompliancePage() {
             <p className="text-sm sm:text-base text-white/85 mt-3 max-w-2xl leading-relaxed">
               Products are supplied from FDA-registered, cGMP-compliant and FSSC 22000-certified manufacturing
               facilities under ISO 9001 systems, with full lot COAs and optional ISO/IEC 17025 third-party lab
-              testing for US, EU, UK, and Australian markets.
+              testing for US, EU, and UK markets.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
@@ -171,8 +166,8 @@ export default async function QualityCompliancePage() {
             },
             {
               icon: Globe,
-              title: 'EU, UK & Australia Export Documentation',
-              body: 'We support international importers with complementary feed compliance reviews, additive checks, raw-material origin statements, and export health documentation.',
+              title: 'EU & UK Complementary Feed Documentation',
+              body: 'We support EU and UK importers with feed-material compliance reviews, additive registration checks, and export health documentation.',
             },
           ].map((card) => {
             const Icon = card.icon
@@ -195,7 +190,7 @@ export default async function QualityCompliancePage() {
               EXPORT READINESS BY REGION
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-ink mt-1">
-              US, EU, UK &amp; Australia Pet Supplement Compliance Matrix
+              US, EU &amp; UK Pet Supplement Compliance Matrix
             </h2>
           </div>
           <div className="overflow-x-auto rounded-2xl border border-brand-border bg-white">

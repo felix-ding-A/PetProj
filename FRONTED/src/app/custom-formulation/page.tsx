@@ -23,27 +23,33 @@ const RD_LAB_IMG =
 const CUSTOM_MILESTONES = [
   {
     stage: '1. Feasibility & Mutual NDA',
-    timeline: 'Days 1–3',
-    deliverable: 'Signed Mutual NDA, species toxicology check, active load & COGS estimate',
+    timeline: 'Days 1–2',
+    deliverable: 'Signed Mutual NDA, species safety screening, active compatibility & quote',
     ownership: '100% client brief protection',
   },
   {
     stage: '2. Bench Prototyping & Palatability',
-    timeline: 'Weeks 1–3',
-    deliverable: 'Physical bench samples shipped via DHL for texture, aroma & acceptance sign-off',
+    timeline: '7–10 Business Days',
+    deliverable: 'Physical bench samples shipped via DHL Express for texture, aroma & acceptance sign-off',
     ownership: 'Iterative texture & flavor tuning',
   },
   {
-    stage: '3. Stability & Label Compliance',
-    timeline: 'Weeks 3–6',
-    deliverable: 'Accelerated aging (40°C / 75% RH), Aw/PV checks, US/EU/UK/AU label check',
-    ownership: 'Full analytical spec sheet',
+    stage: '3. Packaging, Label Check & Pre-Production QC',
+    timeline: 'Prior to Bulk Run',
+    deliverable: 'Packaging selection, dielines, US (AAFCO profile) / EU / UK label review & formula sign-off',
+    ownership: 'Locked production specification',
   },
   {
     stage: '4. Pilot & Bulk cGMP Production',
     timeline: '25–35 Days',
-    deliverable: '1,500–2,000+ unit production run + ISO/IEC 17025 batch COA + DDP freight',
+    deliverable: '1,500–2,000+ unit production run + full lot COA (optional ISO/IEC 17025 lab testing)',
     ownership: '100% client-owned custom formula IP',
+  },
+  {
+    stage: '5. Shelf-Life Stability Testing',
+    timeline: 'Per Target Shelf Life (12+ Months)',
+    deliverable: 'Real-time shelf-life stability tracking aligned with the product’s intended shelf life',
+    ownership: 'Ongoing stability verification',
   },
 ]
 
@@ -51,27 +57,27 @@ const CUSTOM_FAQS = [
   {
     question: 'Do we own 100% of our custom pet supplement formula IP?',
     answer:
-      'Yes. We sign a Mutual NDA before reviewing your product brief, and once R&D milestones are completed, your custom formula specification belongs exclusively to your brand and is never offered in our private label catalog.',
+      'Yes. Every custom R&D project is protected by a Mutual NDA, and you retain 100% intellectual property ownership of your custom-developed formula once R&D milestones are met.',
   },
   {
-    question: 'What is the typical MOQ and R&D budget for a custom OEM pet supplement?',
+    question: 'What is the typical MOQ for a custom OEM pet supplement?',
     answer:
-      'Custom OEM production runs typically start at 1,500–2,000 units per SKU depending on dosage format and packaging. Formulation R&D, bench sampling, and accelerated stability milestones generally range from $3,000 to $12,000 based on active complexity.',
+      'Custom OEM formulations typically start at 1,500–2,000 units per SKU depending on the dosage form and packaging. R&D, sampling, and shelf-life stability testing are quoted transparently based on your formula scope.',
   },
   {
     question: 'Can you formulate grain-free, chicken-free, or feline-safe custom bases?',
     answer:
-      'Yes. Our R&D lab routinely develops chickpea and sweet potato soft chew matrices, hydrolyzed or plant-based palatants, petroleum-free cat hairball pastes, xylitol-free dental gels, and low-static feline sprinkle capsules.',
+      'Yes. Our R&D team develops grain-free chickpea or sweet potato soft chew matrices, duck/salmon/plant-based flavor systems, and species-screened formulas tailored for dogs, cats, or small pets.',
   },
   {
     question: 'How do you protect heat-sensitive probiotics and marine omega-3s?',
     answer:
-      'Soft chews are cold-extruded below 38°C with controlled water activity (Aw < 0.60), probiotic capsules can use acid-resistant enteric HPMC shells, and liquid salmon or krill oils are nitrogen-flushed with peroxide value (PV) verification.',
+      'Soft chews are formed via below-38°C cold extrusion with water-activity (Aw) control, probiotic capsules can use acid-resistant enteric HPMC shells, and liquid oils are bottled with nitrogen flushing.',
   },
   {
     question: 'Should we start with custom OEM or validate with private label first?',
     answer:
-      'If you already have validated sales data or a differentiated active mechanism, custom OEM builds an exclusive asset immediately. Many new brands validate demand with a 500-unit private label pilot first, then commission a custom OEM version of their winning SKU.',
+      'If you already have validated demand or need an exclusive active system, custom OEM builds a proprietary asset right away. Many emerging brands validate demand with a 500-unit private label pilot first, then transition their winning SKU to custom OEM.',
   },
 ]
 
@@ -93,7 +99,7 @@ export default async function CustomFormulationPage() {
       url: SITE_URL,
     },
     serviceType: 'Pet Supplement Contract Manufacturing & Custom Formulation',
-    areaServed: ['US', 'EU', 'GB', 'AU', 'CA'],
+    areaServed: ['US', 'EU', 'GB'],
     url: `${SITE_URL}/custom-formulation`,
     image: RD_LAB_IMG,
     description:

@@ -110,8 +110,9 @@ export function CookieConsentAndAnalytics() {
 
       {/* Unobtrusive bottom-left GDPR Cookie Banner (clear of bottom-right WhatsApp button) */}
       {visible && (
-        <aside
+        <div
           role="dialog"
+          aria-modal="false"
           aria-label="Cookie Preferences"
           className="fixed bottom-5 left-5 right-20 sm:right-auto z-50 max-w-md bg-brand-ink text-white border border-white/15 rounded-2xl p-5 shadow-2xl space-y-3"
         >
@@ -141,7 +142,7 @@ export function CookieConsentAndAnalytics() {
               Essential Only
             </button>
           </div>
-        </aside>
+        </div>
       )}
     </>
   )
